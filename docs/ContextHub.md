@@ -97,7 +97,8 @@ Mac note: if npm can't find a native module like `@rolldown/binding-darwin-arm64
 - **Data:** 32 **sample** placeholder parts (`sample` = true, brand "Sample Co."), now in CSV. No real parts yet. A banner on the site warns about sample data while any sample part exists.
 - **Done:** part data switched from JSON to CSV (one file per category, loaded directly by `src/data/index.ts`). Proven identical to the old JSON before the JSON was deleted.
 - **Blocker for real data:** `src/compat/rules.test.ts` and `src/builds/storage.test.ts` look up sample parts by id from the live catalog, so deleting sample rows breaks the tests, and the sample banner stays up. Move test parts into fixtures first.
-- **No git repo yet.** Not on GitHub, so CI isn't running.
+- **Repo:** private GitHub repo, `main` branch. CI runs on every push.
+- **Commit rule:** no AI co-author lines and no AI listed as a contributor. Commits are authored by the owner only.
 - **Not deployed yet.** Plan: Cloudflare Pages at `<name>.pages.dev`.
 - **Project name:** not chosen yet ("Rifle Build Planner" is a placeholder).
 
@@ -127,7 +128,7 @@ No scraping. No copied photos or descriptions. Ask manufacturers for spec sheets
 
 - Project plan (doc): https://claude.ai/artifact/HJhnpdFHSNgHcRHfbP3yzt
 - Parts data tracker (sheet): https://claude.ai/artifact/FAovWmdUm4Ks8ZzP4SifKx (Progress, Parts and Brands tabs; 26 brands seeded)
-- Repo: _add GitHub URL once created_
+- Repo (private): https://github.com/cadenbrannan2004-pixel/rifle-build-planner
 - Live site: _add pages.dev URL once deployed_
 
 ## 14. Open questions
@@ -142,5 +143,6 @@ No scraping. No copied photos or descriptions. Ask manufacturers for spec sheets
 
 Add newest entries at the top: `YYYY-MM-DD: what changed, and why`.
 
+- 2026-11-30: Created the git repo and pushed it to a private GitHub repo. Why: backups and CI.
 - 2026-11-30: Switched part data to CSV (papaparse; columns derived from Zod schemas; errors name file + row + column). Added CSV unit tests, templates in docs/csv-templates/ and the scripts/json-to-csv.ts helper. Deleted the JSON files. Why: edit parts in a spreadsheet.
 - 2026-11-30: Created scaffold (Vite/React/TS, 10 rules, 32 sample parts, share links, CI). Wrote project plan and parts tracker. Chose Cloudflare Pages free hosting and a `.pages.dev` address. Decided to switch data files to CSV (not yet implemented). Created this file.
