@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { getPart } from '../data';
+import { getFixturePart } from '../test/fixtures';
 import type { Build, Part } from '../types/parts';
 import { checkBuild, previewPart } from './engine';
 
-/** Build from sample part ids. */
+/** Build from fixture part ids (src/test/fixtures/parts). */
 const build = (...ids: string[]): Build => {
   const b: Record<string, Part> = {};
   for (const id of ids) {
-    const p = getPart(id);
-    if (!p) throw new Error(`no sample part ${id}`);
+    const p = getFixturePart(id);
+    if (!p) throw new Error(`no fixture part ${id}`);
     b[p.category] = p;
   }
   return b as Build;
@@ -74,7 +74,7 @@ describe('compatibility rules', () => {
 
   it('previewPart reports only results for the candidate slot', () => {
     const b = build('sample-barrel-16-mid-556');
-    const p = previewPart(b, getPart('sample-gas-block-lp-625')!);
+    const p = previewPart(b, getFixturePart('sample-gas-block-lp-625')!);
     expect(p.status).toBe('error');
     expect(p.results.every((r) => r.slots.includes('gasBlock'))).toBe(true);
   });

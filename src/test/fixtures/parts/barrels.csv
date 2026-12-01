@@ -1,0 +1,7 @@
+id,brand,name,mpn,upc,weightOz,sources,verified,sample,notes,caliber,lengthIn,gasSystem,gasJournalIn,muzzleThread,extension
+sample-barrel-16-mid-556,Sample Co.,"Sample 16"" Mid-Length 5.56 Barrel",,,26,,,true,,5.56 NATO,16,mid,0.75,1/2-28,m4
+sample-barrel-14-5-mid-wylde,Sample Co.,"Sample 14.5"" Mid-Length .223 Wylde Barrel",,,24,,,true,,.223 Wylde,14.5,mid,0.75,1/2-28,m4
+sample-barrel-10-5-carbine-556,Sample Co.,"Sample 10.5"" Carbine-Length 5.56 Barrel",,,18,,,true,,5.56 NATO,10.5,carbine,0.625,1/2-28,m4
+sample-barrel-9-pistol-300blk,Sample Co.,"Sample 9"" Pistol-Length 300 BLK Barrel",,,17,,,true,,300 BLK,9,pistol,0.75,5/8-24,m4
+sample-barrel-18-rifle-grendel,Sample Co.,"Sample 18"" Rifle-Length 6.5 Grendel Barrel",,,34,,,true,,6.5 Grendel,18,rifle,0.75,5/8-24,standard
+sample-barrel-16-incomplete,Sample Co.,"Sample 16"" Barrel (specs incomplete)",,,,,,true,Deliberately missing gas journal and thread so you can see 'unknown' results.,5.56 NATO,16,mid,,,

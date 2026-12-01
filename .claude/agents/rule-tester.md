@@ -20,9 +20,12 @@ For each new or changed rule, make sure src/compat/rules.test.ts covers:
 5. The rule is skipped (no result) when one of its slots is empty.
 
 How to build test parts:
-- Prefer existing sample parts by id (see the build() helper in rules.test.ts).
-- If no sample part fits, construct a minimal Part object inline in the test. Do not add
-  parts to the catalog just for tests.
+- Use fixture parts by id (see the build() helper in rules.test.ts). They live in
+  src/test/fixtures/parts/*.csv and load through getFixturePart() in src/test/fixtures.ts.
+- Never look parts up from the live catalog (getPart, ALL_PARTS from src/data) in tests:
+  the catalog changes as real parts are added and sample parts are deleted.
+- If no fixture part fits, construct a minimal Part object inline in the test. Do not add
+  parts to the catalog or the fixture CSVs just for tests.
 
 Then:
 - Run `npm test` and fix failing TESTS you wrote. If a test fails because the RULE is

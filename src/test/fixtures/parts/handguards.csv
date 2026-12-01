@@ -1,0 +1,6 @@
+id,brand,name,mpn,upc,weightOz,sources,verified,sample,notes,lengthIn,mount,upperInterface,innerDiameterIn,includesBarrelNut
+sample-handguard-15-mlok,Sample Co.,"Sample 15"" Free-Float M-LOK Handguard",,,10.5,,,true,,15,free-float,mil-spec,1.25,true
+sample-handguard-13-slim,Sample Co.,"Sample 13"" Slim Free-Float Handguard",,,8.9,,,true,,13,free-float,mil-spec,1.05,true
+sample-handguard-9-5-mlok,Sample Co.,"Sample 9.5"" Free-Float M-LOK Handguard",,,7.2,,,true,,9.5,free-float,mil-spec,1.25,true
+sample-handguard-system-x-12,Sample Co.,"Sample System X 12"" Handguard",,,9,,,true,,12,free-float,system-x,1.2,true
+sample-handguard-6-5-dropin,Sample Co.,"Sample 6.5"" Drop-In Carbine Handguard",,,6,,,true,,6.5,drop-in,mil-spec,,

@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "validate": "vitest run src/data"
+    "validate": "vitest run src/data",
+    "tracker": "node scripts/tracker.mjs"
   },
   "dependencies": {
     "papaparse": "^5.7.1",

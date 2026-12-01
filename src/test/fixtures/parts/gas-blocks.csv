@@ -1,0 +1,5 @@
+id,brand,name,mpn,upc,weightOz,sources,verified,sample,notes,boreIn,profile,adjustable,outerDiameterIn
+sample-gas-block-lp-750,Sample Co.,Sample Low-Profile Gas Block .750,,,1.2,,,true,,0.75,low-profile,false,0.98
+sample-gas-block-lp-adj-750,Sample Co.,Sample Adjustable Low-Profile Gas Block .750,,,1.6,,,true,,0.75,low-profile,true,1.1
+sample-gas-block-lp-625,Sample Co.,Sample Low-Profile Gas Block .625,,,1,,,true,,0.625,low-profile,false,0.9
+sample-gas-block-fsb-750,Sample Co.,Sample Front Sight Base .750,,,5.5,,,true,,0.75,front-sight-base,false,

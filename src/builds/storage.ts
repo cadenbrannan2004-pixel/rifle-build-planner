@@ -1,11 +1,5 @@
-/**
- * Saving and sharing builds without a server.
- *  - Share links: the build lives in the URL hash, e.g. #barrel=abc&bcg=def
- *  - Saved builds: kept in this browser's localStorage
- * Phase 2 swaps localStorage for user accounts; the share-link format stays.
- */
 import { getPart } from '../data';
-import { CATEGORIES, type Build, type Category } from '../types/parts';
+import { CATEGORIES, type Build, type Category, type Part } from '../types/parts';
 
 export type BuildIds = Partial<Record<Category, string>>;
 
@@ -25,11 +19,11 @@ export function toIds(build: Build): BuildIds {
 }
 
 /** Turn ids back into parts, dropping any that no longer exist or are in the wrong slot. */
-export function fromIds(ids: BuildIds): Build {
+export function fromIds(ids: BuildIds, lookup: (id: string) => Part | undefined = getPart): Build {
   const build: Record<string, unknown> = {};
   for (const c of CATEGORIES) {
     const id = ids[c];
-    const part = id ? getPart(id) : undefined;
+    const part = id ? lookup(id) : undefined;
     if (part && part.category === c) build[c] = part;
   }
   return build as Build;

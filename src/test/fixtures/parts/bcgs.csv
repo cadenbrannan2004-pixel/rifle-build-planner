@@ -1,0 +1,4 @@
+id,brand,name,mpn,upc,weightOz,sources,verified,sample,notes,boltFamily,carrierCut
+sample-bcg-556-m16,Sample Co.,Sample 5.56 BCG (M16 cut),,,11.5,,,true,,standard,m16
+sample-bcg-556-semi,Sample Co.,Sample 5.56 BCG (semi-auto cut),,,11.2,,,true,,standard,semi-auto
+sample-bcg-grendel,Sample Co.,Sample 6.5 Grendel BCG,,,11.6,,,true,,grendel,m16

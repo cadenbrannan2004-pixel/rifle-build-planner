@@ -54,6 +54,9 @@ src/data/parts/*.csv      Catalog, one CSV per category (currently SAMPLE placeh
 src/data/csv.ts           CSV columns + cell rules, derived from the Zod schemas
 src/data/index.ts         The ONLY code that loads part data. Validates and exposes ALL_PARTS, getPart, partsIn
 scripts/json-to-csv.ts    Converts part JSON to the CSV layout (migration helper)
+scripts/tracker.mjs       `npm run tracker`: refreshes the count columns in tracker/*.csv from the catalog
+tracker/                  Parts data tracker (replaced the spreadsheet): brands.csv, progress.csv, README.md (allowed values)
+src/test/                 Test-only fixture parts (frozen copy of the sample CSVs) + getFixturePart()
 src/compat/reference.ts   Shared facts: bore diameters, bolt face per caliber, approximate gas port distances
 src/compat/rules.ts       The compatibility rules (10 in v1)
 src/compat/engine.ts      checkBuild(), previewPart(), slotStatus(), worstStatus()
@@ -90,16 +93,19 @@ npm run dev        # http://localhost:5173
 npm test           # all tests
 npm run validate   # part data only
 npm run build      # type-check + production build to dist/
+npm run tracker    # refresh tracker/ counts after adding or deleting parts
 ```
 Requires Node 22.12+ (Vitest 5).
 Mac note: if npm can't find a native module like `@rolldown/binding-darwin-arm64`, run `rm -rf node_modules package-lock.json && npm install` and commit the new lock file.
 
 ## 9. Current status
 
-- **Phase:** Phase 1, Week 1 (set up). 45 tests pass, build clean.
+- **Phase:** Phase 1, Week 1 (set up). 46 tests pass, build clean.
 - **Data:** 32 **sample** placeholder parts (`sample` = true, brand "Sample Co."), now in CSV. No real parts yet. A banner on the site warns about sample data while any sample part exists.
 - **Done:** part data switched from JSON to CSV (one file per category, loaded directly by `src/data/index.ts`). Proven identical to the old JSON before the JSON was deleted.
-- **Blocker for real data:** `src/compat/rules.test.ts` and `src/builds/storage.test.ts` look up sample parts by id from the live catalog, so deleting sample rows breaks the tests, and the sample banner stays up. Move test parts into fixtures first.
+- **Tests use fixtures:** rule and share-link tests load parts from `src/test/fixtures/parts/`, not the live catalog, so sample rows can be deleted from `src/data/parts/` once real parts exist. Deleting the last sample part removes the sample banner. `data.test.ts` still fails if the live catalog is empty (on purpose).
+- **Tracker:** now CSV in `tracker/` (brands outreach + progress vs targets). spec-researcher and data-auditor may edit tracker files only. Website and contact email columns still empty.
+- **Next:** first real parts (barrels, gas blocks, handguards), manufacturer emails, pick a name, deploy.
 - **Repo:** private GitHub repo, `main` branch. CI runs on every push.
 - **Not deployed yet.** Plan: Cloudflare Pages at `<name>.pages.dev`.
 - **Project name:** not chosen yet ("Rifle Build Planner" is a placeholder).
@@ -129,7 +135,7 @@ No scraping. No copied photos or descriptions. Ask manufacturers for spec sheets
 ## 13. Links
 
 - Project plan (doc): https://claude.ai/artifact/HJhnpdFHSNgHcRHfbP3yzt
-- Parts data tracker (sheet): https://claude.ai/artifact/FAovWmdUm4Ks8ZzP4SifKx (Progress, Parts and Brands tabs; 26 brands seeded)
+- Parts data tracker: now `tracker/` in the repo. The old sheet (https://claude.ai/artifact/FAovWmdUm4Ks8ZzP4SifKx) and the .xlsx copy are retired; don't update them.
 - Repo (private): https://github.com/cadenbrannan2004-pixel/rifle-build-planner
 - Live site: _add pages.dev URL once deployed_
 
@@ -145,13 +151,13 @@ Defined in `.claude/agents/` (Claude Code / VS Code extension). Each starts with
 
 | Agent | Use it when | Can it edit? |
 | --- | --- | --- |
-| spec-researcher | Looking up specs for a brand or part ("Use the spec-researcher on Faxon barrels") | No, reports only |
-| data-auditor | After adding or editing parts; before a release | No, reports only |
+| spec-researcher | Looking up specs for a brand or part ("Use the spec-researcher on Faxon barrels"), or picking the next brand to research | `tracker/brands.csv` only |
+| data-auditor | After adding or editing parts; before a release. Runs `npm run tracker` | `tracker/brands.csv` and `tracker/progress.csv` only |
 | rule-tester | A compatibility rule was added or changed | Test files only |
 | code-reviewer | After code changes, before committing | No, reports only |
 | docs-keeper | End of a session ("update ContextHub") | .md files only |
 
-Notes: subagents use extra usage, so save them for multi-page research and reviews. Never let an agent set `"verified": true`; only the owner does after checking.
+Notes: subagents use extra usage, so save them for multi-page research and reviews. Never let an agent set `"verified": true` or edit `src/data/parts/`; only the owner does after checking. Edit limits are written in each agent's instructions, not enforced by the tools, so review `git diff` after an agent run.
 
 ---
 
@@ -159,6 +165,9 @@ Notes: subagents use extra usage, so save them for multi-page research and revie
 
 Add newest entries at the top: `YYYY-MM-DD: what changed, and why`.
 
+- 2026-12-01: Cut long header comment blocks and section dividers in src/ and scripts/ down to short context comments. Why: less noise; the docs hold the long explanations.
+- 2026-12-01: Moved the Parts Data Tracker spreadsheet into `tracker/` as CSV (brands.csv, progress.csv) with `npm run tracker` to fill counts from the catalog. Old Parts tab dropped (the catalog is the parts list). spec-researcher and data-auditor may now edit tracker files only. Why: agents need to read and update the tracker to pick efficient brands; a Google Sheet can't be edited cell-by-cell by agents.
+- 2026-12-01: Tests now use fixture parts (`src/test/fixtures/`) instead of the live catalog; `fromIds()` takes an optional lookup. rule-tester told to use fixtures. Why: unblocks deleting sample parts.
 - 2026-12-01: Dev setup on the Mac: installed Node 22 (Homebrew node@22, added to PATH in ~/.zshrc; old Node 18 in /usr/local/bin is too old), ran npm install. 45 tests pass, build clean, lock file unchanged. README now says Node 22.12+.
 - 2026-11-30: Added core principle 8 (no AI co-author or contributor attribution in commits or PRs). Why: owner's standing rule; moved from Current status so it's permanent.
 - 2026-11-30: Renamed project context file to ContextHub.md (CLAUDE.md now just imports it). Added five subagents in .claude/agents/: spec-researcher, data-auditor, rule-tester, code-reviewer, docs-keeper.
