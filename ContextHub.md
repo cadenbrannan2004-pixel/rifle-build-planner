@@ -29,6 +29,7 @@ Existing sites (Rifle Configurator, AR15.Build, AR-15 Part Picker, retailer buil
 5. **Part `id`s are permanent** once published, because share links depend on them.
 6. **Stay free to run** until there's a reason to pay.
 7. **Legal warnings are guidance, not advice.** Phrase them as "check federal and state law", never "this is legal".
+8. **No AI attribution in commits.** Commits and pull requests made by Claude or any subagent never include a `Co-Authored-By` line, a "Generated with Claude Code" line, or any other mention of Claude or an agent. Claude and agents are never listed as contributors anywhere (commits, README, package.json, contributor lists). The owner is the only author.
 
 ## 4. Tech stack and why
 
@@ -62,6 +63,8 @@ src/components/           BuildTable, PartPicker, IssuesPanel, SavedBuilds, Stat
 docs/                     compatibility-rules.md, adding-parts.md (CSV rules + spreadsheet gotchas), deploy.md
 docs/csv-templates/       Header-only CSV per category (a test keeps them in sync with the schema)
 .github/                  CI workflow; "Report a data error" issue form
+CLAUDE.md                 Tiny file that auto-loads ContextHub.md into Claude Code (@ import)
+.claude/agents/           Subagent definitions (see the Subagents section)
 ```
 
 **Architecture rule:** storage can change (JSON → CSV → Postgres) by editing only `src/data/index.ts`. The rules, engine and UI just receive a list of `Part` objects.
@@ -98,7 +101,6 @@ Mac note: if npm can't find a native module like `@rolldown/binding-darwin-arm64
 - **Done:** part data switched from JSON to CSV (one file per category, loaded directly by `src/data/index.ts`). Proven identical to the old JSON before the JSON was deleted.
 - **Blocker for real data:** `src/compat/rules.test.ts` and `src/builds/storage.test.ts` look up sample parts by id from the live catalog, so deleting sample rows breaks the tests, and the sample banner stays up. Move test parts into fixtures first.
 - **Repo:** private GitHub repo, `main` branch. CI runs on every push.
-- **Commit rule:** no AI co-author lines and no AI listed as a contributor. Commits are authored by the owner only.
 - **Not deployed yet.** Plan: Cloudflare Pages at `<name>.pages.dev`.
 - **Project name:** not chosen yet ("Rifle Build Planner" is a placeholder).
 
@@ -137,12 +139,28 @@ No scraping. No copied photos or descriptions. Ask manufacturers for spec sheets
 - Code license (MIT likely) and data license (CC BY 4.0 likely)
 - Exact gas port measurement source per barrel (currently approximate by gas system)
 
+## 15. Subagents
+
+Defined in `.claude/agents/` (Claude Code / VS Code extension). Each starts with no memory of the chat, so each one reads this file first. Their reports are drafts: the owner reviews before anything goes into the catalog.
+
+| Agent | Use it when | Can it edit? |
+| --- | --- | --- |
+| spec-researcher | Looking up specs for a brand or part ("Use the spec-researcher on Faxon barrels") | No, reports only |
+| data-auditor | After adding or editing parts; before a release | No, reports only |
+| rule-tester | A compatibility rule was added or changed | Test files only |
+| code-reviewer | After code changes, before committing | No, reports only |
+| docs-keeper | End of a session ("update ContextHub") | .md files only |
+
+Notes: subagents use extra usage, so save them for multi-page research and reviews. Never let an agent set `"verified": true`; only the owner does after checking.
+
 ---
 
 ## Change log
 
 Add newest entries at the top: `YYYY-MM-DD: what changed, and why`.
 
+- 2026-11-30: Added core principle 8 (no AI co-author or contributor attribution in commits or PRs). Why: owner's standing rule; moved from Current status so it's permanent.
+- 2026-11-30: Renamed project context file to ContextHub.md (CLAUDE.md now just imports it). Added five subagents in .claude/agents/: spec-researcher, data-auditor, rule-tester, code-reviewer, docs-keeper.
 - 2026-11-30: Created the git repo and pushed it to a private GitHub repo. Why: backups and CI.
 - 2026-11-30: Switched part data to CSV (papaparse; columns derived from Zod schemas; errors name file + row + column). Added CSV unit tests, templates in docs/csv-templates/ and the scripts/json-to-csv.ts helper. Deleted the JSON files. Why: edit parts in a spreadsheet.
 - 2026-11-30: Created scaffold (Vite/React/TS, 10 rules, 32 sample parts, share links, CI). Wrote project plan and parts tracker. Chose Cloudflare Pages free hosting and a `.pages.dev` address. Decided to switch data files to CSV (not yet implemented). Created this file.
