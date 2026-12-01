@@ -1,0 +1,146 @@
+# Project Context: Rifle Build Planner
+
+> **For AI assistants and new contributors:** read this file first. It is the source of truth for what this project is, what's been decided, and what's next.
+> **Keep it current:** update "Current status" and add a line to the "Change log" at the end of every working session. If a decision changes, update it in place and log why.
+
+_Last updated: 2026-11-30_
+
+---
+
+## 1. What this is
+
+A free, PCPartPicker-style website for planning custom rifle builds. Users pick parts slot by slot, and the site tells them what fits, what doesn't, and **why**.
+
+- **v1 scope:** AR-15 **upper** parts only: upper receiver, barrel, gas block, gas tube, handguard, muzzle device, bolt carrier group (BCG), charging handle.
+- **Audience:** DIY builders, especially first-timers.
+- **Business model:** none in v1 (free, no ads, no retailers). Affiliate links may come in Phase 4.
+- **Owner's setup:** solo developer, about 8 to 10 hours a week, works on a Mac with VS Code and the Claude extension.
+
+## 2. Why it exists (the gap)
+
+Existing sites (Rifle Configurator, AR15.Build, AR-15 Part Picker, retailer builders like Faxon or AT3) fall short on **compatibility depth**. Common problems: missing specs silently count as compatible; checks are coarse (caliber, rail type) instead of the details that actually break builds (gas journal diameter, gas block clearance under the handguard, thread pitch, proprietary barrel nuts). Our edge is **accurate, transparent, sourced compatibility data**.
+
+## 3. Core principles (do not violate)
+
+1. **Never fake a pass.** A missing spec returns `unknown` ("Verify"), never `ok`.
+2. **Explain every result.** Each rule result names the parts involved and the reason.
+3. **Facts only, with sources.** Every real part cites at least one source URL. Never copy product photos or marketing descriptions.
+4. **Accuracy over size.** 200 verified parts beat 2,000 guessed ones.
+5. **Part `id`s are permanent** once published, because share links depend on them.
+6. **Stay free to run** until there's a reason to pay.
+7. **Legal warnings are guidance, not advice.** Phrase them as "check federal and state law", never "this is legal".
+
+## 4. Tech stack and why
+
+| Piece | Choice | Reason |
+| --- | --- | --- |
+| Language | TypeScript | Catches data and rule mistakes early |
+| UI | React 19 + Vite 8 | Simple, fast, well documented |
+| Validation | Zod 4 | One schema validates all part data |
+| Tests | Vitest | Each rule has ok / fail / unknown tests |
+| Data | CSV files in the repo, one per category, parsed with papaparse | Editable in any spreadsheet app, version-controlled, reviewable |
+| Saved builds | localStorage + share links (build encoded in the URL hash) | No accounts needed in v1 |
+| Hosting | Cloudflare Pages (free), `*.pages.dev` address | Unlimited static bandwidth; commercial use allowed |
+| CI | GitHub Actions: test + build on push | Free |
+
+**Rejected:** Vercel Hobby (non-commercial only, which would block affiliate links later); scraping retailers (terms-of-service and legal risk, brittle); paid domain for now (not needed; buy one before applying to affiliate programs).
+
+## 5. Repository map
+
+```
+src/types/parts.ts        Part data model: Zod schemas, allowed values, category labels. START HERE.
+src/data/parts/*.csv      Catalog, one CSV per category (currently SAMPLE placeholders). Edit in a spreadsheet.
+src/data/csv.ts           CSV columns + cell rules, derived from the Zod schemas
+src/data/index.ts         The ONLY code that loads part data. Validates and exposes ALL_PARTS, getPart, partsIn
+scripts/json-to-csv.ts    Converts part JSON to the CSV layout (migration helper)
+src/compat/reference.ts   Shared facts: bore diameters, bolt face per caliber, approximate gas port distances
+src/compat/rules.ts       The compatibility rules (10 in v1)
+src/compat/engine.ts      checkBuild(), previewPart(), slotStatus(), worstStatus()
+src/compat/types.ts       Status = ok | unknown | warn | error; Rule and CheckResult types
+src/builds/storage.ts     Share links (URL hash) and browser-saved builds
+src/components/           BuildTable, PartPicker, IssuesPanel, SavedBuilds, StatusBadge
+docs/                     compatibility-rules.md, adding-parts.md (CSV rules + spreadsheet gotchas), deploy.md
+docs/csv-templates/       Header-only CSV per category (a test keeps them in sync with the schema)
+.github/                  CI workflow; "Report a data error" issue form
+```
+
+**Architecture rule:** storage can change (JSON → CSV → Postgres) by editing only `src/data/index.ts`. The rules, engine and UI just receive a list of `Part` objects.
+
+## 6. Data model (summary)
+
+- Shared fields: `id`, `brand`, `name`, `mpn`, `upc`, `platform` (always `ar15` for now), `weightOz`, `sources[]`, `verified`, `sample`, `notes`, `category`, `specs`.
+- All `specs` fields are **optional** on purpose (missing = unknown).
+- Key spec fields: barrel `caliber`, `lengthIn`, `gasSystem`, `gasJournalIn`, `muzzleThread`, `extension`; gas block `boreIn`, `profile`, `outerDiameterIn`; handguard `lengthIn`, `upperInterface`, `innerDiameterIn`; muzzle device `thread`, `maxBoreIn`; BCG `boltFamily`; upper `interface`, `handguardSystem`, `m4FeedRamps`.
+- Always store MPN and UPC: they're how prices and images get matched later.
+
+## 7. Compatibility rules in v1
+
+Bolt face vs caliber · muzzle thread · muzzle device bore vs caliber · gas journal vs gas block bore · gas tube vs gas system · upper vs handguard interface (proprietary systems) · gas block clearance under the handguard · handguard vs barrel length · M4 feed ramps · barrel under 16" (NFA warning).
+Full table and known simplifications: `docs/compatibility-rules.md`.
+**Adding a rule:** new optional spec fields in `parts.ts` → rule in `rules.ts` (return `unknown` if a spec is missing) → ok / fail / unknown tests in `rules.test.ts` → document it in `docs/compatibility-rules.md`.
+
+## 8. Commands
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # all tests
+npm run validate   # part data only
+npm run build      # type-check + production build to dist/
+```
+Requires Node 22.12+ (Vitest 5). The README still says 20+, which is out of date.
+Mac note: if npm can't find a native module like `@rolldown/binding-darwin-arm64`, run `rm -rf node_modules package-lock.json && npm install` and commit the new lock file.
+
+## 9. Current status
+
+- **Phase:** Phase 1, Week 1 (set up). 45 tests pass, build clean.
+- **Data:** 32 **sample** placeholder parts (`sample` = true, brand "Sample Co."), now in CSV. No real parts yet. A banner on the site warns about sample data while any sample part exists.
+- **Done:** part data switched from JSON to CSV (one file per category, loaded directly by `src/data/index.ts`). Proven identical to the old JSON before the JSON was deleted.
+- **Blocker for real data:** `src/compat/rules.test.ts` and `src/builds/storage.test.ts` look up sample parts by id from the live catalog, so deleting sample rows breaks the tests, and the sample banner stays up. Move test parts into fixtures first.
+- **No git repo yet.** Not on GitHub, so CI isn't running.
+- **Not deployed yet.** Plan: Cloudflare Pages at `<name>.pages.dev`.
+- **Project name:** not chosen yet ("Rifle Build Planner" is a placeholder).
+
+## 10. Roadmap
+
+| Phase | Dates | Scope |
+| --- | --- | --- |
+| 1 | Dec 1, 2026 to Mar 1, 2027 (soft launch) | AR-15 uppers, ~200 real sourced parts, share links, deploy free |
+| 2 | Mar to May 2027 | Lower parts (lower receiver, trigger, buffer system, stock, grip), Supabase accounts, public build gallery, move catalog to Postgres (JSONB specs) |
+| 3 | Jun to Aug 2027 | Manufacturer images (with written permission), user build photos, state-law checks after legal review |
+| 4 | Fall 2027 on | User-reported prices, then affiliate price feeds (AvantLink) after buying a domain; 300 BLK refinements; bolt-action platform (Rem 700 footprint first) |
+
+Phase 1 weekly targets: about 25 parts a week (~16 a week needed from Dec 1).
+
+## 11. Data sourcing
+
+Order of trust: manufacturer product pages → manuals and spec sheets → manufacturer email replies → own caliper measurements → user reports (with proof) → retailer listings (last resort, confirm elsewhere).
+No scraping. No copied photos or descriptions. Ask manufacturers for spec sheets and media-kit permission in the same email.
+
+## 12. Planned expansions (notes)
+
+- **300 BLK:** same AR-15 parts; add an ammo-mixup safety warning (300 BLK can chamber in 5.56 guns), a suppressor bore check, and an adjustable-gas note for subsonic ammo.
+- **Bolt action:** new platform with its own slots. Checks: action footprint vs stock/chassis, barrel shank threads, pre-fit barrels, bolt face, action length vs cartridge, magazine system (AICS etc.), trigger, scope base/rings/height. Label barrels "gunsmith required" (headspacing) vs "home install".
+- **Multi-platform code change:** `platform` becomes an enum; slots and rules are declared per platform; shared rules (muzzle thread, bore) apply to all.
+
+## 13. Links
+
+- Project plan (doc): https://claude.ai/artifact/HJhnpdFHSNgHcRHfbP3yzt
+- Parts data tracker (sheet): https://claude.ai/artifact/FAovWmdUm4Ks8ZzP4SifKx (Progress, Parts and Brands tabs; 26 brands seeded)
+- Repo: _add GitHub URL once created_
+- Live site: _add pages.dev URL once deployed_
+
+## 14. Open questions
+
+- Project name and free address (`.pages.dev`; optionally request `.eu.org`)
+- Code license (MIT likely) and data license (CC BY 4.0 likely)
+- Exact gas port measurement source per barrel (currently approximate by gas system)
+
+---
+
+## Change log
+
+Add newest entries at the top: `YYYY-MM-DD: what changed, and why`.
+
+- 2026-11-30: Switched part data to CSV (papaparse; columns derived from Zod schemas; errors name file + row + column). Added CSV unit tests, templates in docs/csv-templates/ and the scripts/json-to-csv.ts helper. Deleted the JSON files. Why: edit parts in a spreadsheet.
+- 2026-11-30: Created scaffold (Vite/React/TS, 10 rules, 32 sample parts, share links, CI). Wrote project plan and parts tracker. Chose Cloudflare Pages free hosting and a `.pages.dev` address. Decided to switch data files to CSV (not yet implemented). Created this file.
