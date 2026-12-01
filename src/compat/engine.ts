@@ -22,10 +22,7 @@ export function slotStatus(results: CheckResult[], slot: Category): Status {
   return worstStatus(results.filter((r) => r.slots.includes(slot)));
 }
 
-/**
- * What would happen if `candidate` went into its slot? Used by the part picker
- * to sort and badge options. Returns only the results that involve that slot.
- */
+/** Results for `candidate`'s slot if it were added. Used by the part picker. */
 export function previewPart(build: Build, candidate: Part, rules: Rule[] = defaultRules) {
   const trial = { ...build, [candidate.category]: candidate } as Build;
   const results = checkBuild(trial, rules).filter((r) => r.slots.includes(candidate.category));

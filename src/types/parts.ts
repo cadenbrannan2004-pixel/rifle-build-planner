@@ -1,14 +1,5 @@
-/**
- * Part data model.
- *
- * Every part shares a common header (id, brand, MPN, sources...) plus a
- * category-specific `specs` object. Spec fields are OPTIONAL on purpose:
- * a missing spec makes the compatibility engine report "unknown" instead of
- * silently passing. Never fill a field you haven't verified.
- */
+// Spec fields are optional on purpose: missing = "unknown". Never fill a field you haven't verified.
 import { z } from 'zod';
-
-// ---------- Shared vocabularies ----------
 
 export const CALIBERS = [
   '5.56 NATO',
@@ -40,8 +31,6 @@ export const BOLT_FAMILIES = ['standard', 'grendel', '6.8'] as const;
 export const BoltFamily = z.enum(BOLT_FAMILIES);
 export type BoltFamily = z.infer<typeof BoltFamily>;
 
-// ---------- Categories (build slots) ----------
-
 export const CATEGORIES = [
   'upper',
   'barrel',
@@ -66,8 +55,6 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   chargingHandle: 'Charging Handle',
 };
 
-// ---------- Common header ----------
-
 const base = {
   /** Unique, URL-safe slug, e.g. "aero-m4e1-stripped-upper". Never change once published. */
   id: z.string().regex(/^[a-z0-9-]+$/, 'id must be lowercase letters, digits and dashes'),
@@ -86,8 +73,6 @@ const base = {
   sample: z.boolean().default(false),
   notes: z.string().optional(),
 };
-
-// ---------- Category-specific specs ----------
 
 export const UpperPart = z.object({
   ...base,

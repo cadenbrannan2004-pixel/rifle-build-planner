@@ -1,14 +1,5 @@
-/**
- * One-time migration: convert part JSON files (an array of parts per file) to the CSV layout
- * used by src/data/parts/*.csv. Kept in case you need it again, e.g. to import JSON from elsewhere.
- *
- *   npx --yes tsx scripts/json-to-csv.ts [inputDir] [outputDir]
- *
- * Defaults: inputDir = outputDir = src/data/parts. A file named barrels.json becomes barrels.csv.
- * Existing CSV files with the same name are overwritten.
- *
- * Only fields present in the JSON are written. Missing fields stay as empty cells (so they stay "unknown").
- */
+// JSON -> CSV migration helper. Usage: npx --yes tsx scripts/json-to-csv.ts [inputDir] [outputDir]
+// Defaults to src/data/parts for both; overwrites same-named CSVs.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { categoryForFile, partsToCsv } from '../src/data/csv';

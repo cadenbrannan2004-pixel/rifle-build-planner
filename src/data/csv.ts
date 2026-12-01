@@ -1,17 +1,8 @@
-/**
- * CSV <-> Part conversion. The part catalog is one CSV file per category
- * (src/data/parts/*.csv) so it can be edited in Excel, Numbers or Google Sheets.
- *
- * Column layout and cell types are derived from the Zod schemas in
- * src/types/parts.ts, so adding a spec field there automatically adds a column.
- *
- * Pure functions only (no Vite APIs) so scripts and tests can use them too.
- */
+// Columns are derived from the Zod schemas in src/types/parts.ts.
+// No Vite APIs here, so scripts and tests can use it.
 import Papa from 'papaparse';
 import { z } from 'zod';
 import { CATEGORIES, Part, type Category } from '../types/parts';
-
-// ---------- File name <-> category ----------
 
 /** Which CSV file holds each category. The file name IS the category; there is no category column. */
 export const CATEGORY_FILES: Record<Category, string> = {
@@ -28,8 +19,6 @@ export const CATEGORY_FILES: Record<Category, string> = {
 export function categoryForFile(fileName: string): Category | undefined {
   return CATEGORIES.find((c) => CATEGORY_FILES[c] === fileName);
 }
-
-// ---------- Columns, derived from the schema ----------
 
 /** Separator for multiple values in one cell (used by `sources`). */
 export const LIST_SEPARATOR = ' | ';
@@ -120,8 +109,6 @@ export function columnsFor(category: Category): Column[] {
 
 export const columnNamesFor = (category: Category) => columnsFor(category).map((c) => c.name);
 
-// ---------- Cell conversion ----------
-
 const NUMBER_RE = /^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/;
 const TRUE_WORDS = new Set(['true', 'yes', 'y', '1']);
 const FALSE_WORDS = new Set(['false', 'no', 'n', '0']);
@@ -154,8 +141,6 @@ export function convertCell(col: Pick<Column, 'kind'>, cell: string): Converted 
   }
 }
 
-// ---------- Parsing a file ----------
-
 export interface ParsedRow {
   part: Part;
   /** Spreadsheet row number (header = row 1). */
@@ -168,10 +153,7 @@ export interface ParsedFile {
   issues: string[];
 }
 
-/**
- * Parse one category CSV. Never throws on bad data: problems are returned as issues
- * and the offending rows are left out.
- */
+/** Never throws on bad data: returns issues and leaves bad rows out. */
 export function parsePartsCsv(fileName: string, text: string): ParsedFile {
   const issues: string[] = [];
   const rows: ParsedRow[] = [];
@@ -273,8 +255,6 @@ export function parsePartsCsv(fileName: string, text: string): ParsedFile {
 
   return { rows, issues };
 }
-
-// ---------- Writing (used by scripts/json-to-csv.ts) ----------
 
 function cellText(value: unknown): string {
   if (value === undefined || value === null) return '';

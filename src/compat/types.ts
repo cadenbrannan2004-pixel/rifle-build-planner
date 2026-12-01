@@ -1,11 +1,6 @@
 import type { Build, Category } from '../types/parts';
 
-/**
- * ok      = checked and fine
- * unknown = a spec is missing, so we can't say; user must verify
- * warn    = works, but with a catch the user should know about
- * error   = these parts don't work together
- */
+// unknown = a spec is missing, user must verify. warn = works, with a catch.
 export type Status = 'ok' | 'unknown' | 'warn' | 'error';
 
 export const STATUS_RANK: Record<Status, number> = { ok: 0, unknown: 1, warn: 2, error: 3 };

@@ -1,7 +1,4 @@
-/**
- * Reference facts the rules rely on. Keep these small, sourced and reviewed:
- * a wrong value here is wrong for every build.
- */
+// A wrong value here is wrong for every build: keep these sourced.
 import type { BoltFamily, Caliber, GasSystem } from '../types/parts';
 
 /** Bullet diameter in inches for each caliber. */
@@ -28,11 +25,8 @@ export const BOLT_FOR: Record<Caliber, BoltFamily> = {
   '6.8 SPC': '6.8',
 };
 
-/**
- * APPROXIMATE distance from the upper receiver's face to the gas port, inches.
- * Only used for "is the gas block under the handguard?" warnings, never for errors.
- * TODO: replace with per-barrel gas port measurements when the data has them.
- */
+// APPROXIMATE, so only used for warnings, never errors.
+// TODO: replace with per-barrel gas port measurements.
 export const GAS_PORT_FROM_RECEIVER_IN: Record<GasSystem, number> = {
   pistol: 4,
   carbine: 7,

@@ -1,13 +1,5 @@
-/**
- * v1 compatibility rules for AR-15 uppers.
- *
- * Each rule:
- *  - names the slots it needs (it is skipped until all are filled)
- *  - returns 'unknown' when a spec it depends on is missing (never a silent pass)
- *  - explains itself in plain English
- *
- * Add a test in rules.test.ts for every new rule: one ok, one failing, one unknown.
- */
+// Each rule returns 'unknown' when a spec is missing, never a silent pass.
+// Every rule needs ok / fail / unknown tests in rules.test.ts.
 import type { Rule } from './types';
 import { BOLT_FOR, BORE_IN, GAS_PORT_FROM_RECEIVER_IN, NFA_MIN_RIFLE_BARREL_IN } from './reference';
 

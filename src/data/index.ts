@@ -1,10 +1,4 @@
-/**
- * Loads every CSV file in ./parts (one file per category), converts and validates each row
- * against the schema, and exposes the catalog. Problems are collected as CATALOG_ISSUES,
- * which `npm run validate` / `npm test` require to be empty.
- *
- * CSV is the single source of truth. See src/data/csv.ts for the column and cell rules.
- */
+// The only code that loads part data. Tests require CATALOG_ISSUES to be empty.
 import { type Category, type Part } from '../types/parts';
 import { parsePartsCsv } from './csv';
 
