@@ -11,7 +11,7 @@ A free, PCPartPicker-style compatibility checker for rifle builds.
 
 ## Quick start
 
-You need [Node.js](https://nodejs.org) 20 or newer (LTS recommended).
+You need [Node.js](https://nodejs.org) 22.12 or newer (needed by Vitest 5).
 
 ```bash
 npm install      # once

@@ -3,7 +3,7 @@
 > **For AI assistants and new contributors:** read this file first. It is the source of truth for what this project is, what's been decided, and what's next.
 > **Keep it current:** update "Current status" and add a line to the "Change log" at the end of every working session. If a decision changes, update it in place and log why.
 
-_Last updated: 2026-11-30_
+_Last updated: 2026-12-01_
 
 ---
 
@@ -91,7 +91,7 @@ npm test           # all tests
 npm run validate   # part data only
 npm run build      # type-check + production build to dist/
 ```
-Requires Node 22.12+ (Vitest 5). The README still says 20+, which is out of date.
+Requires Node 22.12+ (Vitest 5).
 Mac note: if npm can't find a native module like `@rolldown/binding-darwin-arm64`, run `rm -rf node_modules package-lock.json && npm install` and commit the new lock file.
 
 ## 9. Current status
@@ -159,6 +159,7 @@ Notes: subagents use extra usage, so save them for multi-page research and revie
 
 Add newest entries at the top: `YYYY-MM-DD: what changed, and why`.
 
+- 2026-12-01: Dev setup on the Mac: installed Node 22 (Homebrew node@22, added to PATH in ~/.zshrc; old Node 18 in /usr/local/bin is too old), ran npm install. 45 tests pass, build clean, lock file unchanged. README now says Node 22.12+.
 - 2026-11-30: Added core principle 8 (no AI co-author or contributor attribution in commits or PRs). Why: owner's standing rule; moved from Current status so it's permanent.
 - 2026-11-30: Renamed project context file to ContextHub.md (CLAUDE.md now just imports it). Added five subagents in .claude/agents/: spec-researcher, data-auditor, rule-tester, code-reviewer, docs-keeper.
 - 2026-11-30: Created the git repo and pushed it to a private GitHub repo. Why: backups and CI.
