@@ -1,0 +1,4 @@
+id,brand,name,mpn,upc,weightOz,sources,verified,sample,notes,interface,handguardSystem,m4FeedRamps,forwardAssist
+sample-upper-milspec-m4,Sample Co.,Sample Mil-Spec Stripped Upper (M4 ramps),,,7.5,,,true,,mil-spec,,true,true
+sample-upper-slick-no-ramps,Sample Co.,Sample Slick-Side Upper (no M4 ramps),,,7,,,true,,mil-spec,,false,false
+sample-upper-proprietary-x,Sample Co.,Sample Billet Upper (System X handguards only),,,8.2,,,true,,proprietary,system-x,true,true

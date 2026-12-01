@@ -1,0 +1,6 @@
+id,brand,name,mpn,upc,weightOz,sources,verified,sample,notes,thread,maxBoreIn,type,lengthIn
+sample-flash-hider-556-12x28,Sample Co.,Sample A2-Style Flash Hider 1/2-28 (5.56),,,2,,,true,,1/2-28,0.224,flash-hider,2.25
+sample-brake-556-12x28,Sample Co.,Sample Muzzle Brake 1/2-28 (5.56),,,2.8,,,true,,1/2-28,0.224,brake,2.3
+sample-flash-hider-30cal-12x28,Sample Co.,Sample .30 Cal Flash Hider 1/2-28,,,2.4,,,true,,1/2-28,0.308,flash-hider,2.2
+sample-flash-hider-30cal-58x24,Sample Co.,Sample .30 Cal Flash Hider 5/8-24,,,2.9,,,true,,5/8-24,0.308,flash-hider,2.3
+sample-brake-556-58x24,Sample Co.,Sample Muzzle Brake 5/8-24 (5.56 bore),,,3.1,,,true,,5/8-24,0.224,brake,2.4
