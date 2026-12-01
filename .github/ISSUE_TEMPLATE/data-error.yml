@@ -1,0 +1,29 @@
+name: Report a data error
+description: A part spec or compatibility result looks wrong
+labels: [data]
+body:
+  - type: input
+    id: part
+    attributes:
+      label: Part
+      description: Brand and name, or paste the share link to your build
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong?
+      description: Which spec or result is incorrect, and what it should be
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Link to the manufacturer page, manual, or spec sheet that shows the correct value
+  - type: checkboxes
+    id: hands-on
+    attributes:
+      label: Hands-on
+      options:
+        - label: I own this part and checked it myself
