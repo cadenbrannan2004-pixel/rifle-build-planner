@@ -1,6 +1,10 @@
-id,brand,name,mpn,upc,weightOz,sources,verified,sample,notes,thread,maxBoreIn,type,lengthIn
-sample-flash-hider-556-12x28,Sample Co.,Sample A2-Style Flash Hider 1/2-28 (5.56),,,2,,,true,,1/2-28,0.224,flash-hider,2.25
-sample-brake-556-12x28,Sample Co.,Sample Muzzle Brake 1/2-28 (5.56),,,2.8,,,true,,1/2-28,0.224,brake,2.3
-sample-flash-hider-30cal-12x28,Sample Co.,Sample .30 Cal Flash Hider 1/2-28,,,2.4,,,true,,1/2-28,0.308,flash-hider,2.2
-sample-flash-hider-30cal-58x24,Sample Co.,Sample .30 Cal Flash Hider 5/8-24,,,2.9,,,true,,5/8-24,0.308,flash-hider,2.3
-sample-brake-556-58x24,Sample Co.,Sample Muzzle Brake 5/8-24 (5.56 bore),,,3.1,,,true,,5/8-24,0.224,brake,2.4
+id,brand,name,mpn,upc,weightOz,sources,verified,sample,factoryOnly,notes,thread,maxBoreIn,type,lengthIn
+sample-flash-hider-556-12x28,Sample Co.,Sample A2-Style Flash Hider 1/2-28 (5.56),,,2,,,true,,,1/2-28,0.224,flash-hider,2.25
+sample-brake-556-12x28,Sample Co.,Sample Muzzle Brake 1/2-28 (5.56),,,2.8,,,true,,,1/2-28,0.224,brake,2.3
+sample-flash-hider-30cal-12x28,Sample Co.,Sample .30 Cal Flash Hider 1/2-28,,,2.4,,,true,,,1/2-28,0.308,flash-hider,2.2
+sample-flash-hider-30cal-58x24,Sample Co.,Sample .30 Cal Flash Hider 5/8-24,,,2.9,,,true,,,5/8-24,0.308,flash-hider,2.3
+sample-brake-556-58x24,Sample Co.,Sample Muzzle Brake 5/8-24 (5.56 bore),,,3.1,,,true,,,5/8-24,0.224,brake,2.4
+faxon-muzzlok-ported-556-flash-hider,Faxon Firearms,Faxon MuzzLok Ported 5.56 Steel Flash Hider - Nitride,FFMD556PFHSQPQ,816341025486,3.68,https://faxonfirearms.com/FFMD556PFHSQPQ | https://faxonfirearms.com/FX-URG-M223W16GA15-C,,,,"Page lists weight 0.23 lb, length 2.75 in, diameter 0.875 in, caliber 5.56 NATO. The device's own page lists no thread; 1/2x28 is from the complete-upper page. Bore size not listed.",1/2-28,,flash-hider,2.75
+faxon-a2-flash-hider-556,Faxon Firearms,Faxon 5.56 A2 Flash Hider,,,,https://faxonfirearms.com/FX-URG-D55616GA15-C | https://faxonfirearms.com/FX-URG-D55616SA13-C,,,,"Product page https://faxonfirearms.com/FFMD556A2 (linked from both complete-upper pages) returned 404, so MPN and UPC are unconfirmed. Spec values are from the complete-upper pages only. The SOCOM page says every major part is also sold separately, so factoryOnly is left empty.",1/2-28,,flash-hider,
+aero-factory-a2-flash-hider-m4e1-complete,Aero Precision,Standard A2 Flash Hider (M4E1 complete uppers),,,,https://www.aeroprecisionusa.com/m4e1-complete-upper-16inch-556-carbine-eq15-black-gen2 | https://www.aeroprecisionusa.com/m4e1-complete-upper-18inch-556-rifle-length-spr-barrel-em15-handguard-fde,,,true,"Page: thread not stated.",,,flash-hider,
+aero-factory-vg6-delta-flash-hider,VG6 Precision,VG6 Delta Flash Hider (Pro complete upper),,,,https://www.aeroprecisionusa.com/m4e1-threaded-pro-complete-upper-16pt3-556-chf-mid-length-barrel-15in-rone-handguard-anodized,,,true,"Page says only VG6 Delta Flash Hider; thread not stated. Brand is VG6 as named on the page.",,,flash-hider,

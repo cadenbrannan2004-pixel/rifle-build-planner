@@ -5,7 +5,7 @@ import { PartPicker } from './components/PartPicker';
 import { SavedBuilds } from './components/SavedBuilds';
 import { checkBuild } from './compat/engine';
 import { decodeHash, encodeHash, fromIds, toIds } from './builds/storage';
-import { ALL_PARTS } from './data';
+import { ALL_PARTS, PREBUILTS } from './data';
 import type { Build, Category, Part } from './types/parts';
 
 export default function App() {
@@ -54,6 +54,24 @@ export default function App() {
 
       <main className="layout">
         <section>
+          {PREBUILTS.length > 0 && (
+            <label className="prebuilt-picker">
+              Start from a complete upper:{' '}
+              <select
+                value=""
+                onChange={(e) => {
+                  const b = PREBUILTS.find((p) => p.id === e.target.value);
+                  const replace = Object.keys(build).length === 0 || confirm('Replace your current build with this complete upper?');
+                  if (b && replace) setBuild(fromIds(b.parts));
+                }}
+              >
+                <option value="">Choose…</option>
+                {PREBUILTS.map((b) => (
+                  <option key={b.id} value={b.id}>{b.brand} {b.name}</option>
+                ))}
+              </select>
+            </label>
+          )}
           <BuildTable build={build} results={results} onChoose={setPicking} onRemove={remove} />
           {picking && (
             <PartPicker slot={picking} build={build} onSelect={choose} onClose={() => setPicking(null)} />

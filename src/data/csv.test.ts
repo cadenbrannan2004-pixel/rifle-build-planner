@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORIES } from '../types/parts';
-import { CATEGORY_FILES, columnNamesFor, parsePartsCsv } from './csv';
+import { CATEGORY_FILES, PREBUILT_COLUMNS, columnNamesFor, parsePartsCsv } from './csv';
 import { loadCatalog } from './index';
 
+// factoryOnly is optional, so these headers leave it out; the column-order test adds it back.
 const SHARED = 'id,brand,name,mpn,upc,weightOz,sources,verified,sample,notes';
+const withFactoryOnly = (h: string) => h.replace(',sample,', ',sample,factoryOnly,');
 const BARREL_HEADER = `${SHARED},caliber,lengthIn,gasSystem,gasJournalIn,muzzleThread,extension`;
 const GAS_BLOCK_HEADER = `${SHARED},boreIn,profile,adjustable,outerDiameterIn`;
 
@@ -16,8 +18,8 @@ function barrels(...lines: string[]) {
 
 describe('CSV columns', () => {
   it('puts shared columns first, then spec columns named exactly as in the schema', () => {
-    expect(columnNamesFor('barrel').join(',')).toBe(BARREL_HEADER);
-    expect(columnNamesFor('gasBlock').join(',')).toBe(GAS_BLOCK_HEADER);
+    expect(columnNamesFor('barrel').join(',')).toBe(withFactoryOnly(BARREL_HEADER));
+    expect(columnNamesFor('gasBlock').join(',')).toBe(withFactoryOnly(GAS_BLOCK_HEADER));
   });
 
   const templates = import.meta.glob<string>('../../docs/csv-templates/*.csv', {
@@ -28,6 +30,9 @@ describe('CSV columns', () => {
   it.each(CATEGORIES)('docs/csv-templates has an up-to-date template for %s', (c) => {
     const text = templates[`../../docs/csv-templates/${CATEGORY_FILES[c]}`];
     expect(text?.trim()).toBe(columnNamesFor(c).join(','));
+  });
+  it('docs/csv-templates has an up-to-date prebuilts template', () => {
+    expect(templates['../../docs/csv-templates/prebuilts.csv']?.trim()).toBe(PREBUILT_COLUMNS.join(','));
   });
 });
 

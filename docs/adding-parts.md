@@ -28,7 +28,7 @@ The file name decides the category, so don't rename the files.
 Every file starts with the same shared columns, then that category's spec columns:
 
 ```
-id, brand, name, mpn, upc, weightOz, sources, verified, sample, notes, <spec columns...>
+id, brand, name, mpn, upc, weightOz, sources, verified, sample, factoryOnly, notes, <spec columns...>
 ```
 
 Header-only templates with the exact columns for each file are in [`docs/csv-templates/`](csv-templates/).
@@ -44,6 +44,7 @@ Header-only templates with the exact columns for each file are in [`docs/csv-tem
 | sources | | One or more URLs separated by ` \| ` (space, pipe, space). Required for real parts. |
 | verified | | `true` once specs have been double-checked |
 | sample | | `true` for placeholder parts only |
+| factoryOnly | | `true` if the part is only sold inside a complete upper. Hidden from the part picker |
 | notes | | Free text |
 
 `category` and `platform` are not columns. The file name sets the category, and the platform is always AR-15.
@@ -60,9 +61,22 @@ Header-only templates with the exact columns for each file are in [`docs/csv-tem
 ### Example (barrels.csv)
 
 ```csv
-id,brand,name,mpn,upc,weightOz,sources,verified,sample,notes,caliber,lengthIn,gasSystem,gasJournalIn,muzzleThread,extension
+id,brand,name,mpn,upc,weightOz,sources,verified,sample,factoryOnly,notes,caliber,lengthIn,gasSystem,gasJournalIn,muzzleThread,extension
 brand-16-mid-556-barrel,Brand Name,"16"" Mid-Length 5.56 Barrel",ABC-123,012345678905,26,https://manufacturer.example/products/abc-123,false,,,5.56 NATO,16,mid,0.75,1/2-28,m4
 ```
+
+## Complete uppers (src/data/prebuilts.csv)
+
+One row per factory complete upper:
+
+```
+id,brand,name,mpn,upc,sources,verified,notes,upper,barrel,gasBlock,gasTube,handguard,muzzleDevice,bcg,chargingHandle
+```
+
+- Each slot column holds the id of a part that already exists in that slot's CSV. Validation fails if it doesn't.
+- Leave a slot empty if the upper doesn't include that part or the page doesn't say which part it is. Empty = unknown, never a guess.
+- A part that isn't sold on its own still goes in its category CSV, with `factoryOnly` = true.
+- `sources` is required.
 
 ## Validating
 
@@ -107,11 +121,3 @@ It also reports unknown or missing columns, duplicate ids (across all files) and
 | chargingHandle | ambidextrous |
 
 The allowed values live in `src/types/parts.ts`. Spec column names match the field names there exactly. If you add a spec field to the schema, it becomes a new column automatically. Add it to the CSV header and the matching file in `docs/csv-templates/` (a test checks the templates).
-
-## Importing JSON
-
-`scripts/json-to-csv.ts` converts part JSON files (an array of parts per file, named like `barrels.json`) to this CSV layout:
-
-```bash
-npx --yes tsx scripts/json-to-csv.ts [inputDir] [outputDir]
-```

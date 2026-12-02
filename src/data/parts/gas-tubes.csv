@@ -1,5 +1,8 @@
-id,brand,name,mpn,upc,weightOz,sources,verified,sample,notes,gasSystem
-sample-gas-tube-pistol,Sample Co.,Sample Pistol-Length Gas Tube,,,0.4,,,true,,pistol
-sample-gas-tube-carbine,Sample Co.,Sample Carbine-Length Gas Tube,,,0.5,,,true,,carbine
-sample-gas-tube-mid,Sample Co.,Sample Mid-Length Gas Tube,,,0.6,,,true,,mid
-sample-gas-tube-rifle,Sample Co.,Sample Rifle-Length Gas Tube,,,0.8,,,true,,rifle
+id,brand,name,mpn,upc,weightOz,sources,verified,sample,factoryOnly,notes,gasSystem
+sample-gas-tube-pistol,Sample Co.,Sample Pistol-Length Gas Tube,,,0.4,,,true,,,pistol
+sample-gas-tube-carbine,Sample Co.,Sample Carbine-Length Gas Tube,,,0.5,,,true,,,carbine
+sample-gas-tube-mid,Sample Co.,Sample Mid-Length Gas Tube,,,0.6,,,true,,,mid
+sample-gas-tube-rifle,Sample Co.,Sample Rifle-Length Gas Tube,,,0.8,,,true,,,rifle
+faxon-gas-tube-mid-stainless,Faxon Firearms,Faxon Mid Length Stainless Steel AR Gas Tube,ARGasTube-Mid,816341026490,,https://faxonfirearms.com/ARGASTUBE-MID,,,,"Stainless (304 seamless per complete-upper pages). Page also says compatible with AR-15 and AR-10/LR-308. Roll pin included.",mid
+aero-factory-mid-gas-tube-m4e1-complete,Aero Precision,Mid Length Gas Tube (EQ-15 complete upper),,,,https://www.aeroprecisionusa.com/m4e1-complete-upper-16inch-556-carbine-eq15-black-gen2,,,true,"Page: not sold separately; no other specs.",mid
+aero-factory-rifle-gas-tube-m4e1-complete,Aero Precision,Rifle Length Gas Tube (EM-15 SPR complete upper),,,,https://www.aeroprecisionusa.com/m4e1-complete-upper-18inch-556-rifle-length-spr-barrel-em15-handguard-fde,,,true,"Page: no other specs.",rifle

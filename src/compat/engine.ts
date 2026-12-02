@@ -1,9 +1,9 @@
 import type { Build, Category, Part } from '../types/parts';
-import { rules as defaultRules } from './rules';
-import { STATUS_RANK, type CheckResult, type Rule, type Status } from './types';
+import { rules } from './rules';
+import { STATUS_RANK, type CheckResult, type Status } from './types';
 
 /** Run every rule whose slots are filled. */
-export function checkBuild(build: Build, rules: Rule[] = defaultRules): CheckResult[] {
+export function checkBuild(build: Build): CheckResult[] {
   const results: CheckResult[] = [];
   for (const rule of rules) {
     if (!rule.needs.every((slot) => build[slot])) continue;
@@ -23,8 +23,8 @@ export function slotStatus(results: CheckResult[], slot: Category): Status {
 }
 
 /** Results for `candidate`'s slot if it were added. Used by the part picker. */
-export function previewPart(build: Build, candidate: Part, rules: Rule[] = defaultRules) {
+export function previewPart(build: Build, candidate: Part) {
   const trial = { ...build, [candidate.category]: candidate } as Build;
-  const results = checkBuild(trial, rules).filter((r) => r.slots.includes(candidate.category));
+  const results = checkBuild(trial).filter((r) => r.slots.includes(candidate.category));
   return { status: worstStatus(results), results };
 }

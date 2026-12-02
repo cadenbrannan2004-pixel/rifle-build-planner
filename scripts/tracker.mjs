@@ -30,7 +30,7 @@ for (const file of readdirSync(PARTS_DIR).filter((f) => f.endsWith('.csv'))) {
   const label = LABEL_FOR_FILE[file];
   if (!label) throw new Error(`${PARTS_DIR}/${file} has no category label in scripts/tracker.mjs`);
   for (const part of read(`${PARTS_DIR}/${file}`).data) {
-    if (isTrue(part.sample)) continue;
+    if (isTrue(part.sample) || isTrue(part.factoryOnly)) continue;
     const verified = isTrue(part.verified) ? 1 : 0;
     const c = (byCategory[label] ??= { entered: 0, verified: 0 });
     const b = (byBrand[(part.brand ?? '').trim()] ??= { entered: 0, verified: 0 });

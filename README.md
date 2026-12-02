@@ -40,7 +40,7 @@ docs/
   csv-templates/          Header-only CSV per category: the exact columns
   deploy.md               Free hosting on Cloudflare Pages
 scripts/
-  json-to-csv.ts          Converts part JSON to the CSV layout (migration helper)
+  tracker.mjs             `npm run tracker`: refreshes the counts in tracker/
 .github/
   workflows/ci.yml        Runs tests + build on every push
   ISSUE_TEMPLATE/         "Report a data error" form for users

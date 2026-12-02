@@ -51,10 +51,10 @@ Existing sites (Rifle Configurator, AR15.Build, AR-15 Part Picker, retailer buil
 
 ```
 src/types/parts.ts        Part data model: Zod schemas, allowed values, category labels. START HERE.
-src/data/parts/*.csv      Catalog, one CSV per category (currently SAMPLE placeholders). Edit in a spreadsheet.
+src/data/parts/*.csv      Catalog, one CSV per category (sample placeholders + first real Faxon/Aero parts). Edit in a spreadsheet.
+src/data/prebuilts.csv    Factory complete uppers: one row each, slot columns hold part ids (empty = unknown)
 src/data/csv.ts           CSV columns + cell rules, derived from the Zod schemas
 src/data/index.ts         The ONLY code that loads part data. Validates and exposes ALL_PARTS, getPart, partsIn
-scripts/json-to-csv.ts    Converts part JSON to the CSV layout (migration helper)
 scripts/tracker.mjs       `npm run tracker`: refreshes the count columns in tracker/*.csv from the catalog
 tracker/                  Parts data tracker (replaced the spreadsheet): brands.csv, progress.csv, README.md (allowed values)
 src/test/                 Test-only fixture parts (frozen copy of the sample CSVs) + getFixturePart()
@@ -77,7 +77,9 @@ Dockerfile, compose.yaml  Containers: `dev` (Vite, port 5173) and `web` (nginx s
 
 ## 6. Data model (summary)
 
-- Shared fields: `id`, `brand`, `name`, `mpn`, `upc`, `platform` (always `ar15` for now), `weightOz`, `sources[]`, `verified`, `sample`, `notes`, `category`, `specs`.
+- Shared fields: `id`, `brand`, `name`, `mpn`, `upc`, `platform` (always `ar15` for now), `weightOz`, `sources[]`, `verified`, `sample`, `factoryOnly`, `notes`, `category`, `specs`.
+- `factoryOnly` parts are only sold inside a complete upper: kept in the catalog so rules can check them, hidden from the part picker.
+- Complete uppers (`Prebuilt`): a preset list of part ids per slot. Choosing one fills the build; every swap is checked by the normal engine.
 - All `specs` fields are **optional** on purpose (missing = unknown).
 - Key spec fields: barrel `caliber`, `lengthIn`, `gasSystem`, `gasJournalIn`, `muzzleThread`, `extension`; gas block `boreIn`, `profile`, `outerDiameterIn`; handguard `lengthIn`, `upperInterface`, `innerDiameterIn`; muzzle device `thread`, `maxBoreIn`; BCG `boltFamily`; upper `interface`, `handguardSystem`, `m4FeedRamps`.
 - Always store MPN and UPC: they're how prices and images get matched later.
@@ -107,13 +109,15 @@ Mac note: if npm can't find a native module like `@rolldown/binding-darwin-arm64
 
 ## 9. Current status
 
-- **Phase:** Phase 1, Week 1 (set up). 46 tests pass, build clean.
-- **Data:** 32 **sample** placeholder parts (`sample` = true, brand "Sample Co."), now in CSV. No real parts yet. A banner on the site warns about sample data while any sample part exists.
+- **Phase:** Phase 1, Week 1. 51 tests pass, build clean.
+- **Data:** 32 **sample** placeholder parts (`sample` = true, brand "Sample Co.") still in the catalog alongside the first real parts. A banner on the site warns about sample data while any sample part exists.
 - **Done:** part data switched from JSON to CSV (one file per category, loaded directly by `src/data/index.ts`). Proven identical to the old JSON before the JSON was deleted.
 - **Tests use fixtures:** rule and share-link tests load parts from `src/test/fixtures/parts/`, not the live catalog, so sample rows can be deleted from `src/data/parts/` once real parts exist. Deleting the last sample part removes the sample banner. `data.test.ts` still fails if the live catalog is empty (on purpose).
 - **Tracker:** now CSV in `tracker/` (brands outreach + progress vs targets). spec-researcher and data-auditor may edit tracker files only. Website and contact email columns still empty.
 - **Docker:** dev and web containers built and tested locally (live reload works via polling, 46 tests pass in the container).
-- **Next:** first real parts (barrels, gas blocks, handguards), manufacturer emails, pick a name, deploy.
+- **Complete uppers:** feature built (prebuilts.csv, factoryOnly, "Start from a complete upper" picker).
+- **Real data (unverified):** 46 Faxon/Aero parts (11 factoryOnly; 35 count toward the target) + 6 complete uppers. Audit questions resolved with owner defaults (see change log). To confirm with Faxon: flame-fluted Match barrel .750 journal. Aero pages show no MPN/UPC (mpn = Aero SKU) and one SKU covers all handguard lengths.
+- **Next:** owner checks the Faxon/Aero rows against sources and sets verified, manufacturer emails, pick a name, deploy.
 - **Repo:** private GitHub repo, `main` branch. CI runs on every push.
 - **Not deployed yet.** Plan: Cloudflare Pages at `<name>.pages.dev`.
 - **Project name:** not chosen yet ("Rifle Build Planner" is a placeholder).
@@ -122,8 +126,8 @@ Mac note: if npm can't find a native module like `@rolldown/binding-darwin-arm64
 
 | Phase | Dates | Scope |
 | --- | --- | --- |
-| 1 | Dec 1, 2026 to Mar 1, 2027 (soft launch) | AR-15 uppers, ~200 real sourced parts, share links, deploy free |
-| 2 | Mar to May 2027 | Lower parts (lower receiver, trigger, buffer system, stock, grip), Supabase accounts, public build gallery, move catalog to Postgres (JSONB specs) |
+| 1 | Dec 1, 2026 to Mar 1, 2027 (soft launch) | AR-15 uppers, ~200 real sourced parts, factory complete uppers, share links, deploy free |
+| 2 | Mar to May 2027 | Lower parts (lower receiver, trigger, buffer system, stock, grip, magazine), full prebuilt rifles (same preset approach as complete uppers), Supabase accounts, public build gallery, move catalog to Postgres (JSONB specs) |
 | 3 | Jun to Aug 2027 | Manufacturer images (with written permission), user build photos, state-law checks after legal review |
 | 4 | Fall 2027 on | User-reported prices, then affiliate price feeds (AvantLink) after buying a domain; 300 BLK refinements; bolt-action platform (Rem 700 footprint first) |
 
@@ -136,6 +140,7 @@ No scraping. No copied photos or descriptions. Ask manufacturers for spec sheets
 
 ## 12. Planned expansions (notes)
 
+- **Accessories (Phase 3 idea, not committed):** optics, lights, slings, bipods. Checks limited to rail interface (Picatinny / M-LOK / KeyMod) and mag caliber; no optic height, rail space or balance.
 - **300 BLK:** same AR-15 parts; add an ammo-mixup safety warning (300 BLK can chamber in 5.56 guns), a suppressor bore check, and an adjustable-gas note for subsonic ammo.
 - **Bolt action:** new platform with its own slots. Checks: action footprint vs stock/chassis, barrel shank threads, pre-fit barrels, bolt face, action length vs cartridge, magazine system (AICS etc.), trigger, scope base/rings/height. Label barrels "gunsmith required" (headspacing) vs "home install".
 - **Multi-platform code change:** `platform` becomes an enum; slots and rules are declared per platform; shared rules (muzzle thread, bore) apply to all.
@@ -163,7 +168,6 @@ Defined in `.claude/agents/` (Claude Code / VS Code extension). Each starts with
 | data-auditor | After adding or editing parts; before a release. Runs `npm run tracker` | `tracker/brands.csv` and `tracker/progress.csv` only |
 | rule-tester | A compatibility rule was added or changed | Test files only |
 | code-reviewer | After code changes, before committing | No, reports only |
-| docs-keeper | End of a session ("update ContextHub") | .md files only |
 
 Notes: subagents use extra usage, so save them for multi-page research and reviews. Never let an agent set `"verified": true` or edit `src/data/parts/`; only the owner does after checking. Edit limits are written in each agent's instructions, not enforced by the tools, so review `git diff` after an agent run.
 
@@ -172,6 +176,10 @@ Notes: subagents use extra usage, so save them for multi-page research and revie
 ## Change log
 
 Add newest entries at the top: `YYYY-MM-DD: what changed, and why`.
+
+- 2026-12-01: Resolved data audit with owner defaults: removed duplicate Aero factory Enhanced handguards (complete uppers now use the standalone part, ID 1.72), PRO BCG no longer factoryOnly (renamed aero-pro-556-bcg), Pro upper charging handle slot emptied (unidentified), Aero .750 gas blocks boreIn 0.75, Aero Enhanced handguard lengths set to actual (12.63, 14.94), tracker no longer counts factoryOnly parts. Ponytail audit cuts: removed scripts/json-to-csv.ts + partsToCsv (migration done), docs-keeper agent (unused), column cache, unused `rules` engine param, dead nullable case, redundant Dockerfile COPY. Why: accuracy and less code.
+
+- 2026-12-01: Added factory complete uppers: `factoryOnly` part field, `src/data/prebuilts.csv` (slot columns = part ids, validated), "Start from a complete upper" picker (confirms before replacing a build). Staged first real data from spec-researcher: Faxon + Aero barrels, gas blocks, handguards, uppers and 6 complete uppers (unverified). Roadmap: complete uppers in Phase 1, full rifles in Phase 2, accessories a Phase 3 idea. Why: owner wants prebuilts with swappable parts; presets reuse the existing engine.
 
 - 2026-12-01: Containerized: multi-stage Dockerfile (dev / build / nginx web), compose.yaml, .dockerignore, CI job that builds the image. Pinned Node via .nvmrc + engines; CI reads .nvmrc. Vite polls for file changes when VITE_POLL is set (only in the dev container). Installed Docker Desktop. Why: owner wants the project container-ready before the full site grows; hosting stays on free Cloudflare Pages.
 

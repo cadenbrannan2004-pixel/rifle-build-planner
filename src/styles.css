@@ -78,3 +78,5 @@ input[type='search'], input:not([type]) { font: inherit; padding: 6px 10px; bord
 .saved-list li { padding: 4px 0; }
 
 .footer { margin-top: 32px; color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--line); padding-top: 12px; }
+
+.prebuilt-picker { display: block; margin-bottom: 12px; font-size: 0.95rem; }

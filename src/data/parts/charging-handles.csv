@@ -1,3 +1,6 @@
-id,brand,name,mpn,upc,weightOz,sources,verified,sample,notes,ambidextrous
-sample-charging-handle-std,Sample Co.,Sample Mil-Spec Charging Handle,,,1.6,,,true,,false
-sample-charging-handle-ambi,Sample Co.,Sample Ambidextrous Charging Handle,,,2.1,,,true,,true
+id,brand,name,mpn,upc,weightOz,sources,verified,sample,factoryOnly,notes,ambidextrous
+sample-charging-handle-std,Sample Co.,Sample Mil-Spec Charging Handle,,,1.6,,,true,,,false
+sample-charging-handle-ambi,Sample Co.,Sample Ambidextrous Charging Handle,,,2.1,,,true,,,true
+faxon-breek-sledgehammer-ch,Faxon Firearms,Faxon Edition BREEK Sledgehammer AR15 Gas Blocking Charging Handle,FF-R-A-CHARGINGHANDLE-06,816341029934,,https://faxonfirearms.com/FF-R-A-CHARGINGHANDLE-06,,,,Page says the handle is ambidextrous.,true
+faxon-duty-milspec-charging-handle,Faxon Firearms,Mil-spec AR-15 charging handle (Duty Series complete uppers),,,,https://faxonfirearms.com/FX-URG-D55616GA15-C | https://faxonfirearms.com/FX-URG-D55616SA13-C,,,true,"Both Duty pages list a ""Mil-spec AR-15 charging handle"" with no product link. Treated as one part; the pages don't confirm it's the same item.",
+aero-breach-ambi-charging-handle-large-lever-black,Aero Precision,AR15 BREACH Ambi Charging Handle w/ Large Lever - Black,APRA700101C,,1.49,https://www.aeroprecisionusa.com/ar15-breach-ambi-charging-handle-w-large-lever-black,,,,"mpn is Aero SKU. Out of stock.",true

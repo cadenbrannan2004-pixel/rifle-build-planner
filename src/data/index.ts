@@ -1,6 +1,7 @@
 // The only code that loads part data. Tests require CATALOG_ISSUES to be empty.
-import { type Category, type Part } from '../types/parts';
-import { parsePartsCsv } from './csv';
+import { type Category, type Part, type Prebuilt } from '../types/parts';
+import { parsePartsCsv, parsePrebuiltsCsv } from './csv';
+import prebuiltsCsv from './prebuilts.csv?raw';
 
 const files = import.meta.glob<string>('./parts/*.csv', { query: '?raw', import: 'default', eager: true });
 
@@ -42,14 +43,41 @@ export function loadCatalog(input: Record<string, string> = files): { parts: Par
   return { parts, issues };
 }
 
-const catalog = loadCatalog();
-if (catalog.issues.length && import.meta.env.DEV) {
-  console.error('Part data problems:', catalog.issues);
+/** Complete uppers. Every slot must name an existing part of that slot's category. */
+export function loadPrebuilts(text: string, lookup: (id: string) => Part | undefined): { prebuilts: Prebuilt[]; issues: CatalogIssue[] } {
+  const file = 'prebuilts.csv';
+  const parsed = parsePrebuiltsCsv(file, text);
+  const issues: CatalogIssue[] = parsed.issues.map((message) => ({ file, message }));
+  const prebuilts: Prebuilt[] = [];
+  const seen = new Set<string>();
+  for (const { prebuilt: b, row } of parsed.rows) {
+    const here = `${file} row ${row}`;
+    const before = issues.length;
+    if (seen.has(b.id)) issues.push({ file, message: `${here}, id: duplicate id "${b.id}"` });
+    if (b.sources.length === 0) issues.push({ file, message: `${here}, sources: "${b.id}" has no sources` });
+    if (Object.keys(b.parts).length === 0) issues.push({ file, message: `${here}: "${b.id}" lists no parts` });
+    for (const [slot, id] of Object.entries(b.parts)) {
+      const part = lookup(id);
+      if (!part) issues.push({ file, message: `${here}, ${slot}: no part with id "${id}"` });
+      else if (part.category !== slot) issues.push({ file, message: `${here}, ${slot}: "${id}" is a ${part.category}` });
+    }
+    seen.add(b.id);
+    if (issues.length === before) prebuilts.push(b);
+  }
+  return { prebuilts, issues };
 }
 
+const catalog = loadCatalog();
 export const ALL_PARTS: Part[] = catalog.parts;
-export const CATALOG_ISSUES = catalog.issues;
 
 const byId = new Map(ALL_PARTS.map((p) => [p.id, p]));
 export const getPart = (id: string) => byId.get(id);
-export const partsIn = (category: Category) => ALL_PARTS.filter((p) => p.category === category);
+/** Parts a user can pick for a slot. Factory-only parts appear only through their complete upper. */
+export const partsIn = (category: Category) => ALL_PARTS.filter((p) => p.category === category && !p.factoryOnly);
+
+const prebuilts = loadPrebuilts(prebuiltsCsv, getPart);
+export const PREBUILTS: Prebuilt[] = prebuilts.prebuilts;
+export const CATALOG_ISSUES = [...catalog.issues, ...prebuilts.issues];
+if (CATALOG_ISSUES.length && import.meta.env.DEV) {
+  console.error('Part data problems:', CATALOG_ISSUES);
+}

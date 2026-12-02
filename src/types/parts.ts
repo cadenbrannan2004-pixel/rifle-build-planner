@@ -71,6 +71,8 @@ const base = {
   verified: z.boolean().default(false),
   /** Placeholder data that ships with the scaffold. Delete these as real parts are added. */
   sample: z.boolean().default(false),
+  /** Only sold inside a complete upper (see src/data/prebuilts.csv). Hidden from the part picker. */
+  factoryOnly: z.boolean().default(false),
   notes: z.string().optional(),
 };
 
@@ -176,6 +178,20 @@ export type Part = z.infer<typeof Part>;
 
 /** Narrow a Part to one category, e.g. PartOf<'barrel'>. */
 export type PartOf<C extends Category> = Extract<Part, { category: C }>;
+
+/** A factory complete upper: which catalog part fills each slot. An empty slot means the factory part is unknown. */
+export const Prebuilt = z.object({
+  id: base.id,
+  brand: base.brand,
+  name: base.name,
+  mpn: base.mpn,
+  upc: base.upc,
+  sources: base.sources,
+  verified: base.verified,
+  notes: base.notes,
+  parts: z.partialRecord(Category, z.string()),
+});
+export type Prebuilt = z.infer<typeof Prebuilt>;
 
 /** A build is one optional part per slot. */
 export type Build = { [C in Category]?: PartOf<C> };

@@ -9,7 +9,7 @@ Replaces the old "Parts Data Tracker" spreadsheet. Open these CSVs in Excel, Num
 
 After adding or deleting parts in `src/data/parts/`, run `npm run tracker`. It rewrites only the count
 columns (`Entered`, `Verified`, `Remaining`, `Parts entered`, `Parts verified`) and lists catalog brands
-missing from `brands.csv`. Sample parts are not counted.
+missing from `brands.csv`. Sample parts and factory-only parts (not pickable on their own) are not counted.
 
 ## brands.csv allowed values
 

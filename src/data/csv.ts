@@ -2,7 +2,7 @@
 // No Vite APIs here, so scripts and tests can use it.
 import Papa from 'papaparse';
 import { z } from 'zod';
-import { CATEGORIES, Part, type Category } from '../types/parts';
+import { CATEGORIES, Part, Prebuilt, type Category } from '../types/parts';
 
 /** Which CSV file holds each category. The file name IS the category; there is no category column. */
 export const CATEGORY_FILES: Record<Category, string> = {
@@ -46,7 +46,6 @@ function describe(schema: AnySchema, name: string): Omit<Column, 'name' | 'spec'
   switch (def.type) {
     case 'optional':
     case 'default':
-    case 'nullable':
       return describe(def.innerType as AnySchema, name);
     case 'string':
       return { kind: 'string' };
@@ -83,12 +82,8 @@ function schemaFor(category: Category): z.ZodObject {
   return found as unknown as z.ZodObject;
 }
 
-const columnCache = new Map<Category, Column[]>();
-
 /** All columns for a category, in file order: shared columns, then spec columns. */
 export function columnsFor(category: Category): Column[] {
-  const cached = columnCache.get(category);
-  if (cached) return cached;
   const shape = schemaFor(category).shape as Record<string, AnySchema>;
   const specShape = (shape.specs as unknown as z.ZodObject).shape as Record<string, AnySchema>;
   const make = (name: string, schema: AnySchema, spec: boolean): Column => ({
@@ -97,14 +92,12 @@ export function columnsFor(category: Category): Column[] {
     required: isRequired(schema),
     ...describe(schema, name),
   });
-  const cols = [
+  return [
     ...Object.entries(shape)
       .filter(([k]) => !IMPLIED_FIELDS.has(k))
       .map(([k, s]) => make(k, s, false)),
     ...Object.entries(specShape).map(([k, s]) => make(k, s, true)),
   ];
-  columnCache.set(category, cols);
-  return cols;
 }
 
 export const columnNamesFor = (category: Category) => columnsFor(category).map((c) => c.name);
@@ -256,18 +249,48 @@ export function parsePartsCsv(fileName: string, text: string): ParsedFile {
   return { rows, issues };
 }
 
-function cellText(value: unknown): string {
-  if (value === undefined || value === null) return '';
-  if (Array.isArray(value)) return value.join(LIST_SEPARATOR);
-  return String(value);
-}
+const PREBUILT_FIELDS = ['id', 'brand', 'name', 'mpn', 'upc', 'sources', 'verified', 'notes'] as const;
+/** prebuilts.csv columns: the complete upper's own fields, then one part-id column per slot. */
+export const PREBUILT_COLUMNS: readonly string[] = [...PREBUILT_FIELDS, ...CATEGORIES];
 
-/** Serialize parts of one category to CSV text in the standard column layout. */
-export function partsToCsv(category: Category, parts: readonly Record<string, unknown>[]): string {
-  const columns = columnsFor(category);
-  const data = parts.map((p) => {
-    const specs = (p.specs ?? {}) as Record<string, unknown>;
-    return columns.map((c) => cellText(c.spec ? specs[c.name] : p[c.name]));
+/** Never throws on bad data: returns issues and leaves bad rows out. Part ids are checked by the loader. */
+export function parsePrebuiltsCsv(fileName: string, text: string): { rows: { prebuilt: Prebuilt; row: number }[]; issues: string[] } {
+  const issues: string[] = [];
+  const rows: { prebuilt: Prebuilt; row: number }[] = [];
+  const parsed = Papa.parse<string[]>(text.replace(/^\uFEFF/, ''), { header: false, skipEmptyLines: false });
+  for (const e of parsed.errors) issues.push(`${fileName}: CSV syntax problem: ${e.message}`);
+
+  const [headerRow = [], ...dataRows] = parsed.data;
+  const header = headerRow.map((h) => h.trim());
+  const unknown = header.filter((h) => h && !PREBUILT_COLUMNS.includes(h));
+  const missing = PREBUILT_COLUMNS.filter((c) => !header.includes(c));
+  if (unknown.length) issues.push(`${fileName}: unknown columns ${unknown.join(', ')}. Allowed: ${PREBUILT_COLUMNS.join(', ')}`);
+  if (missing.length) issues.push(`${fileName}: missing columns ${missing.join(', ')}`);
+  if (unknown.length || missing.length) return { rows, issues };
+
+  dataRows.forEach((cells, i) => {
+    const rowNum = i + 2;
+    if (cells.every((c) => c.trim() === '')) return;
+    const cell = (name: string) => (cells[header.indexOf(name)] ?? '').trim();
+    const obj: Record<string, unknown> = { parts: {} };
+    for (const f of PREBUILT_FIELDS) {
+      const c = cell(f);
+      if (!c) continue;
+      const kind = f === 'sources' ? 'list' : f === 'verified' ? 'boolean' : 'string';
+      const result = convertCell({ kind }, c);
+      if (!result.ok) {
+        issues.push(`${fileName} row ${rowNum}, ${f}: ${result.message}`);
+        return;
+      }
+      obj[f] = result.value;
+    }
+    for (const slot of CATEGORIES) if (cell(slot)) (obj.parts as Record<string, string>)[slot] = cell(slot);
+    const check = Prebuilt.safeParse(obj);
+    if (!check.success) {
+      for (const issue of check.error.issues) issues.push(`${fileName} row ${rowNum}, ${issue.path.join('.')}: ${issue.message}`);
+      return;
+    }
+    rows.push({ prebuilt: check.data, row: rowNum });
   });
-  return Papa.unparse({ fields: columns.map((c) => c.name), data }, { newline: '\n' }) + '\n';
+  return { rows, issues };
 }

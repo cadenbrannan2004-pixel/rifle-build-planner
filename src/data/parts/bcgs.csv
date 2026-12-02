@@ -1,4 +1,6 @@
-id,brand,name,mpn,upc,weightOz,sources,verified,sample,notes,boltFamily,carrierCut
-sample-bcg-556-m16,Sample Co.,Sample 5.56 BCG (M16 cut),,,11.5,,,true,,standard,m16
-sample-bcg-556-semi,Sample Co.,Sample 5.56 BCG (semi-auto cut),,,11.2,,,true,,standard,semi-auto
-sample-bcg-grendel,Sample Co.,Sample 6.5 Grendel BCG,,,11.6,,,true,,grendel,m16
+id,brand,name,mpn,upc,weightOz,sources,verified,sample,factoryOnly,notes,boltFamily,carrierCut
+sample-bcg-556-m16,Sample Co.,Sample 5.56 BCG (M16 cut),,,11.5,,,true,,,standard,m16
+sample-bcg-556-semi,Sample Co.,Sample 5.56 BCG (semi-auto cut),,,11.2,,,true,,,standard,semi-auto
+sample-bcg-grendel,Sample Co.,Sample 6.5 Grendel BCG,,,11.6,,,true,,,grendel,m16
+faxon-bcg-556-m16-nitride,Faxon Firearms,Faxon Superfinished 5.56 M16 Bolt Carrier Group - Nitride,FF556BCGCNITRIDE,816341020870,,https://faxonfirearms.com/FF556BCGCNITRIDE,,,,"9310 bolt, .125 (5.56/.223) bolt face; page also lists .300 BLK on the 5.56 bolt face. Page says ""M16 PATTERN, FULL-AUTO RATED"", full-length carrier bottom.",standard,m16
+aero-pro-556-bcg,Aero Precision,Aero Precision PRO 5.56 Bolt Carrier Group,,,,https://www.aeroprecisionusa.com/m4e1-threaded-pro-complete-upper-16pt3-556-chf-mid-length-barrel-15in-rone-handguard-anodized,,,,"Page lists 5.56 BCG, says it is paired with the PRO 5.56 BCG; no specs. Likely sold separately as the PRO 5.56 BCG; standalone page not yet sourced. boltFamily not stated.",,
