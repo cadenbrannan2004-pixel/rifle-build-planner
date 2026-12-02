@@ -42,7 +42,8 @@ Existing sites (Rifle Configurator, AR15.Build, AR-15 Part Picker, retailer buil
 | Data | CSV files in the repo, one per category, parsed with papaparse | Editable in any spreadsheet app, version-controlled, reviewable |
 | Saved builds | localStorage + share links (build encoded in the URL hash) | No accounts needed in v1 |
 | Hosting | Cloudflare Pages (free), `*.pages.dev` address | Unlimited static bandwidth; commercial use allowed |
-| CI | GitHub Actions: test + build on push | Free |
+| CI | GitHub Actions: test + build on push, plus a Docker image build | Free |
+| Containers | Docker (Dockerfile + compose.yaml): dev server and an nginx image of the built site | Same setup on any machine; ready if hosting ever moves off Pages. Local dev and portability only, never production hosting in Phase 1 |
 
 **Rejected:** Vercel Hobby (non-commercial only, which would block affiliate links later); scraping retailers (terms-of-service and legal risk, brittle); paid domain for now (not needed; buy one before applying to affiliate programs).
 
@@ -68,6 +69,8 @@ docs/csv-templates/       Header-only CSV per category (a test keeps them in syn
 .github/                  CI workflow; "Report a data error" issue form
 CLAUDE.md                 Tiny file that auto-loads ContextHub.md into Claude Code (@ import)
 .claude/agents/           Subagent definitions (see the Subagents section)
+Dockerfile, compose.yaml  Containers: `dev` (Vite, port 5173) and `web` (nginx serving dist/, port 8080)
+.nvmrc                    Node version (22) for version managers and CI
 ```
 
 **Architecture rule:** storage can change (JSON → CSV → Postgres) by editing only `src/data/index.ts`. The rules, engine and UI just receive a list of `Part` objects.
@@ -94,8 +97,12 @@ npm test           # all tests
 npm run validate   # part data only
 npm run build      # type-check + production build to dist/
 npm run tracker    # refresh tracker/ counts after adding or deleting parts
+
+docker compose up dev            # dev server in a container, http://localhost:5173
+docker compose up dev --build -V # same, after changing dependencies (refreshes container node_modules)
+docker compose up web            # built site via nginx, http://localhost:8080
 ```
-Requires Node 22.12+ (Vitest 5).
+Requires Node 22.12+ (Vitest 5), pinned in `.nvmrc` and `engines`. Or skip local Node and use Docker Desktop (installed on the owner's Mac).
 Mac note: if npm can't find a native module like `@rolldown/binding-darwin-arm64`, run `rm -rf node_modules package-lock.json && npm install` and commit the new lock file.
 
 ## 9. Current status
@@ -105,6 +112,7 @@ Mac note: if npm can't find a native module like `@rolldown/binding-darwin-arm64
 - **Done:** part data switched from JSON to CSV (one file per category, loaded directly by `src/data/index.ts`). Proven identical to the old JSON before the JSON was deleted.
 - **Tests use fixtures:** rule and share-link tests load parts from `src/test/fixtures/parts/`, not the live catalog, so sample rows can be deleted from `src/data/parts/` once real parts exist. Deleting the last sample part removes the sample banner. `data.test.ts` still fails if the live catalog is empty (on purpose).
 - **Tracker:** now CSV in `tracker/` (brands outreach + progress vs targets). spec-researcher and data-auditor may edit tracker files only. Website and contact email columns still empty.
+- **Docker:** dev and web containers built and tested locally (live reload works via polling, 46 tests pass in the container).
 - **Next:** first real parts (barrels, gas blocks, handguards), manufacturer emails, pick a name, deploy.
 - **Repo:** private GitHub repo, `main` branch. CI runs on every push.
 - **Not deployed yet.** Plan: Cloudflare Pages at `<name>.pages.dev`.
@@ -164,6 +172,8 @@ Notes: subagents use extra usage, so save them for multi-page research and revie
 ## Change log
 
 Add newest entries at the top: `YYYY-MM-DD: what changed, and why`.
+
+- 2026-12-01: Containerized: multi-stage Dockerfile (dev / build / nginx web), compose.yaml, .dockerignore, CI job that builds the image. Pinned Node via .nvmrc + engines; CI reads .nvmrc. Vite polls for file changes when VITE_POLL is set (only in the dev container). Installed Docker Desktop. Why: owner wants the project container-ready before the full site grows; hosting stays on free Cloudflare Pages.
 
 - 2026-12-01: Cut long header comment blocks and section dividers in src/ and scripts/ down to short context comments. Why: less noise; the docs hold the long explanations.
 - 2026-12-01: Moved the Parts Data Tracker spreadsheet into `tracker/` as CSV (brands.csv, progress.csv) with `npm run tracker` to fill counts from the catalog. Old Parts tab dropped (the catalog is the parts list). spec-researcher and data-auditor may now edit tracker files only. Why: agents need to read and update the tracker to pick efficient brands; a Google Sheet can't be edited cell-by-cell by agents.

@@ -1,0 +1,12 @@
+services:
+  dev:
+    build: { context: ., target: dev }
+    ports: ["5173:5173"]
+    environment: { VITE_POLL: "1" }
+    volumes:
+      - .:/app
+      # Keep the container's Linux node_modules separate from the Mac's.
+      - /app/node_modules
+  web:
+    build: { context: ., target: web }
+    ports: ["8080:80"]
