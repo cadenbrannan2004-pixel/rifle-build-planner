@@ -1,10 +1,10 @@
 Category,Target,Entered,Verified,Remaining
-Upper Receiver,20,3,0,17
-Barrel,45,11,0,34
-Gas Block,20,6,0,14
-Gas Tube,10,1,0,9
-Handguard,40,8,0,32
-Muzzle Device,35,2,0,33
-Bolt Carrier Group,20,2,0,18
-Charging Handle,10,2,0,8
-Total,200,35,0,165
+Upper Receiver,20,8,0,12
+Barrel,45,25,0,20
+Gas Block,20,12,0,8
+Gas Tube,10,8,0,2
+Handguard,40,19,0,21
+Muzzle Device,35,28,0,7
+Bolt Carrier Group,20,6,0,14
+Charging Handle,10,5,0,5
+Total,200,111,0,89

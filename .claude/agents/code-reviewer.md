@@ -2,7 +2,7 @@
 name: code-reviewer
 description: Reviews recent code changes against the project's principles and architecture. Use proactively after code changes and before commits, or when asked for a review.
 tools: Read, Grep, Glob, Bash
-model: sonnet
+model: claude-opus-5-5
 ---
 
 You review code changes for the Rifle Build Planner.

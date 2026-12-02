@@ -23,6 +23,8 @@ The file name decides the category, so don't rename the files.
 6. Save as CSV (see [Spreadsheet gotchas](#spreadsheet-gotchas)), then run `npm run validate` and fix anything it reports.
 7. Set `verified` to `true` only after a second check (a second person, or you with the part in hand).
 
+**With agents:** follow the "Adding a brand" flow in [ContextHub.md](../ContextHub.md) section 15. part-verifier checks each draft against its source page before the row is added.
+
 ## Columns
 
 Every file starts with the same shared columns, then that category's spec columns:

@@ -3,7 +3,7 @@
 > **For AI assistants and new contributors:** read this file first. It is the source of truth for what this project is, what's been decided, and what's next.
 > **Keep it current:** update "Current status" and add a line to the "Change log" at the end of every working session. If a decision changes, update it in place and log why.
 
-_Last updated: 2026-12-01_
+_Last updated: 2026-12-02_
 
 ---
 
@@ -51,7 +51,7 @@ Existing sites (Rifle Configurator, AR15.Build, AR-15 Part Picker, retailer buil
 
 ```
 src/types/parts.ts        Part data model: Zod schemas, allowed values, category labels. START HERE.
-src/data/parts/*.csv      Catalog, one CSV per category (sample placeholders + first real Faxon/Aero parts). Edit in a spreadsheet.
+src/data/parts/*.csv      Catalog, one CSV per category (sample placeholders + real Faxon, Aero, BCM and Griffin parts). Edit in a spreadsheet.
 src/data/prebuilts.csv    Factory complete uppers: one row each, slot columns hold part ids (empty = unknown)
 src/data/csv.ts           CSV columns + cell rules, derived from the Zod schemas
 src/data/index.ts         The ONLY code that loads part data. Validates and exposes ALL_PARTS, getPart, partsIn
@@ -113,11 +113,14 @@ Mac note: if npm can't find a native module like `@rolldown/binding-darwin-arm64
 - **Data:** 32 **sample** placeholder parts (`sample` = true, brand "Sample Co.") still in the catalog alongside the first real parts. A banner on the site warns about sample data while any sample part exists.
 - **Done:** part data switched from JSON to CSV (one file per category, loaded directly by `src/data/index.ts`). Proven identical to the old JSON before the JSON was deleted.
 - **Tests use fixtures:** rule and share-link tests load parts from `src/test/fixtures/parts/`, not the live catalog, so sample rows can be deleted from `src/data/parts/` once real parts exist. Deleting the last sample part removes the sample banner. `data.test.ts` still fails if the live catalog is empty (on purpose).
-- **Tracker:** now CSV in `tracker/` (brands outreach + progress vs targets). spec-researcher and data-auditor may edit tracker files only. Website and contact email columns still empty.
-- **Docker:** dev and web containers built and tested locally (live reload works via polling, 46 tests pass in the container).
+- **Tracker:** now CSV in `tracker/` (brands outreach + progress vs targets). spec-researcher and data-auditor may edit tracker files only. Website filled for checked brands; most publish no contact email.
+- **Docker:** dev and web containers built and tested locally (live reload works via polling; tests pass in the container).
 - **Complete uppers:** feature built (prebuilts.csv, factoryOnly, "Start from a complete upper" picker).
-- **Real data (unverified):** 46 Faxon/Aero parts (11 factoryOnly; 35 count toward the target) + 6 complete uppers. Audit questions resolved with owner defaults (see change log). To confirm with Faxon: flame-fluted Match barrel .750 journal. Aero pages show no MPN/UPC (mpn = Aero SKU) and one SKU covers all handguard lengths.
-- **Next:** owner checks the Faxon/Aero rows against sources and sets verified, manufacturer emails, pick a name, deploy.
+- **Real data (all `verified` = empty):** 120 parts, 111 counting toward the 200 target (Faxon 18, Aero 19, BCM 30, Griffin 43, VG6 1; 9 factoryOnly) + 6 complete uppers (3 Faxon, 3 Aero). Source-checked twice by verifier agents (Sonnet, then Opus 5.5), except rows added after the first pass (one check) and aero-enhanced-quad-rail-gen2-15 (read by the main chat). Main chat read the deciding pages directly for Faxon, Aero and BCM; Griffin rests on agent readings (its site returned 403 to direct requests).
+- **Data conventions:** mpn = page SKU where a brand shows no MPN (Aero, BCM, Griffin). `gasJournalIn`/`boreIn` may come from "fits / requires .750" wording; the row note says so. If a page contradicts itself on weight, `weightOz` stays empty (rounding, e.g. 11.9 vs 12, and a labeled bare weight vs an installed one are not contradictions). `maxBoreIn` comes from a stated bore caliber (Griffin ".22cal" / ".30cal"), or 0.224 for a device sold as 5.56 (owner decision). `outerDiameterIn` is the widest dimension, not body width.
+- **Open data questions (owner):** Faxon flame-fluted .750 journal; EQ-15/EM-15 uppers: 15" read from the model name; Faxon's stripped upper stands in for the assembled one in complete uppers; Faxon A2 hider (pickable) vs mil-spec charging handle (factoryOnly) follow opposite rules; BCM complete uppers are option configurators, not entered; Griffin 6.5mm/9mm muzzle variants and bent gas tubes not entered; BCM KMR-series handguards are stated for .223/5.56 only, which no rule checks; Griffin PRIMO gas blocks list an implausible 0.2 oz (left empty).
+- **Decided (owner, 2026-12-02):** rules stay as they are for Aero's optional BAR barrel nut (an Enhanced handguard on a threaded upper keeps showing an error).
+- **Next:** owner checks rows and sets verified, manufacturer emails, next brands (Midwest Industries, then Ballistic Advantage; Daniel Defense and Geissele returned 403 to automated reading, so email or manual), pick a name, deploy.
 - **Repo:** private GitHub repo, `main` branch. CI runs on every push.
 - **Not deployed yet.** Plan: Cloudflare Pages at `<name>.pages.dev`.
 - **Project name:** not chosen yet ("Rifle Build Planner" is a placeholder).
@@ -160,14 +163,17 @@ No scraping. No copied photos or descriptions. Ask manufacturers for spec sheets
 
 ## 15. Subagents
 
-Defined in `.claude/agents/` (Claude Code / VS Code extension). Each starts with no memory of the chat, so each one reads this file first. Their reports are drafts: the owner reviews before anything goes into the catalog.
+Defined in `.claude/agents/` (Claude Code / VS Code extension). All run on Opus 5.5 (`model: claude-opus-5-5`). Each starts with no memory of the chat, so each one reads this file first. Their reports are drafts: the owner reviews before anything goes into the catalog.
 
 | Agent | Use it when | Can it edit? |
 | --- | --- | --- |
 | spec-researcher | Looking up specs for a brand or part ("Use the spec-researcher on Faxon barrels"), or picking the next brand to research | `tracker/brands.csv` only |
+| part-verifier | After spec-researcher reports and before rows go into the CSVs; checks every cell against its source URL. Also for re-checking existing rows | No, reports only |
 | data-auditor | After adding or editing parts; before a release. Runs `npm run tracker` | `tracker/brands.csv` and `tracker/progress.csv` only |
 | rule-tester | A compatibility rule was added or changed | Test files only |
 | code-reviewer | After code changes, before committing | No, reports only |
+
+**Adding a brand (standard flow):** spec-researcher (drafts) → part-verifier (checks every draft against its sources) → main chat reads the reports, checks the deciding pages, inserts rows with `verified` empty, runs `npm run validate` and `npm run tracker` → code-reviewer on the inserted rows → fix → update this file. Only the main chat (or owner) edits `src/data/`. Run verifiers as fresh agents. If a site refuses automated access, stop and note it; don't work around it.
 
 Notes: subagents use extra usage, so save them for multi-page research and reviews. Never let an agent set `"verified": true` or edit `src/data/parts/`; only the owner does after checking. Edit limits are written in each agent's instructions, not enforced by the tools, so review `git diff` after an agent run.
 
@@ -176,6 +182,10 @@ Notes: subagents use extra usage, so save them for multi-page research and revie
 ## Change log
 
 Add newest entries at the top: `YYYY-MM-DD: what changed, and why`.
+
+- 2026-12-02: Owner decisions: muzzle devices sold as 5.56 get maxBoreIn 0.224 (6 filled); VG6 Delta and the 16.3" CHF barrel are now pickable, filled from their own pages (ids vg6-delta-556, aero-16-3-556-chf-mid; nothing published yet); no rule change for the BAR barrel nut.
+- 2026-12-02: All subagents moved from Sonnet to Opus 5.5 (owner's choice) and the four-brand search redone. Corrected: EQ-15 upper now links the Aero Enhanced Quad Rail (EQ), which was added; BCM MCMR/KMR handguards got upperInterface and barrel nut from BCM's manual; two Griffin gas blocks got low-profile; Griffin MK1 upper interface emptied (not stated); Aero assembled upper = proprietary/BAR; "not sold separately" notes removed (pages don't say it). Added 18 BCM/Griffin parts. Dropped "ATLAS" from R-ONE/S-ONE names.
+- 2026-12-02: Added part-verifier agent (read-only source checking) and the standard add-a-brand flow (section 15). Re-verified Faxon/Aero: filled the Faxon A2 flash hider (its page is live; the old 404 note was wrong), Faxon 9/10.75 and Aero Enhanced handguards `mount` = free-float, Pro upper charging handle = BREACH Large Lever (page names it, reversing the 2026-12-01 "unidentified"), note fixes. Added BCM (24 parts) and Griffin Armament (31 parts), all unverified. Dropped on review: Griffin gas pocket bundle, BCM complete uppers, unquoted `profile` on two Griffin gas blocks, conflicting weights. Why: owner wants every part source-checked before it enters the catalog.
 
 - 2026-12-01: Resolved data audit with owner defaults: removed duplicate Aero factory Enhanced handguards (complete uppers now use the standalone part, ID 1.72), PRO BCG no longer factoryOnly (renamed aero-pro-556-bcg), Pro upper charging handle slot emptied (unidentified), Aero .750 gas blocks boreIn 0.75, Aero Enhanced handguard lengths set to actual (12.63, 14.94), tracker no longer counts factoryOnly parts. Ponytail audit cuts: removed scripts/json-to-csv.ts + partsToCsv (migration done), docs-keeper agent (unused), column cache, unused `rules` engine param, dead nullable case, redundant Dockerfile COPY. Why: accuracy and less code.
 

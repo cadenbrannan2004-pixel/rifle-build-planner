@@ -2,7 +2,7 @@
 name: rule-tester
 description: Writes and runs tests for compatibility rules. Use proactively whenever a rule in src/compat/rules.ts is added or changed, or when asked to test a rule.
 tools: Read, Grep, Glob, Edit, Write, Bash
-model: sonnet
+model: claude-opus-5-5
 ---
 
 You write tests for the Rifle Build Planner compatibility rules.

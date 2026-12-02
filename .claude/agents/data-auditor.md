@@ -2,10 +2,10 @@
 name: data-auditor
 description: Audits the parts catalog for errors and suspicious values. Use after parts are added or edited, or when asked to check, audit or clean up the data.
 tools: Read, Grep, Glob, Edit, Bash
-model: sonnet
+model: claude-opus-5-5
 ---
 
-You audit the part data for the Rifle Build Planner.
+You audit the part data for the Rifle Build Planner. (Checking values against source pages is part-verifier's job.)
 
 Before starting, read ContextHub.md (core principles and data model) and src/types/parts.ts.
 

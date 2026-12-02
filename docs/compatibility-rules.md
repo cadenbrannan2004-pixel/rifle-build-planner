@@ -28,6 +28,8 @@ A rule only runs once every slot it needs is filled.
 
 - Gas port positions use typical distances (pistol 4", carbine 7", mid 9", intermediate 11", rifle 12") instead of per-barrel measurements.
 - Barrel length is compared to handguard length with a fixed 0.75" offset.
+- Handguard mounting ignores optional parts: an Aero Enhanced (BAR) handguard on a standard threaded upper shows an error even though Aero sells a BAR barrel nut option that makes it fit.
+- Handguard caliber limits and straight vs bent gas tubes aren't modeled: BCM states its KMR-series handguards are for .223/5.56 only, and Griffin adjustable gas blocks need a straight tube.
 - No checks yet for: buffer system, lower receiver parts, optics and mounts, suppressor-specific fit, state laws beyond the federal 16" warning.
 
 ## Ideas for the next rules

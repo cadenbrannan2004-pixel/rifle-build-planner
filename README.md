@@ -7,7 +7,7 @@ A free, PCPartPicker-style compatibility checker for rifle builds.
 - Every compatibility result explains itself. A missing spec shows **Verify**, never a fake pass.
 - Builds are saved in your browser and shared as links (the build lives in the URL).
 
-> The parts in `src/data/parts/` are **placeholders** (`sample` column = `true`). Replace them with real, sourced parts before launch.
+> `src/data/parts/` mixes **placeholders** (`sample` column = `true`) with real, sourced parts that are not verified yet. Remove the placeholders before launch.
 
 ## Quick start
 
@@ -50,7 +50,7 @@ scripts/
 
 Parts live in CSV files you can edit in Excel, Numbers or Google Sheets: one file per category in `src/data/parts/` (`barrels.csv`, `handguards.csv`...). One row is one part.
 
-1. Add a row to the right file. Columns: `id, brand, name, mpn, upc, weightOz, sources, verified, sample, notes`, then that category's spec columns (see [docs/csv-templates/](docs/csv-templates/)).
+1. Add a row to the right file. Columns: `id, brand, name, mpn, upc, weightOz, sources, verified, sample, factoryOnly, notes`, then that category's spec columns (see [docs/csv-templates/](docs/csv-templates/)).
 2. Leave a cell **empty** if you haven't verified it. Empty means "unknown", never 0 or false.
 3. Cite at least one URL in `sources` (separate several with ` | `).
 4. Save as **CSV UTF-8**, with `upc`/`mpn` formatted as Text so leading zeros survive.
