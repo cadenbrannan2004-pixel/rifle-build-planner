@@ -67,9 +67,9 @@ const base = {
   weightOz: z.number().positive().optional(),
   /** Where every spec came from (manufacturer page, manual PDF...). Required for real parts. */
   sources: z.array(z.url()).default([]),
-  /** True once a second person (or you, with the part in hand) has checked the specs. */
+  /** True once a second, independent check confirmed every filled cell against manufacturer sources (rule: ContextHub.md section 15). */
   verified: z.boolean().default(false),
-  /** Placeholder data that ships with the scaffold. Delete these as real parts are added. */
+  /** Placeholder data. Only the test fixtures use it now; the live catalog has none. */
   sample: z.boolean().default(false),
   /** Only sold inside a complete upper (see src/data/prebuilts.csv). Hidden from the part picker. */
   factoryOnly: z.boolean().default(false),

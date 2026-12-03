@@ -21,7 +21,7 @@ Steps:
    - Ids that don't follow brand-model-variant, lowercase with dashes
    - Values that are allowed but unusual enough to double-check (e.g. a 10.5" rifle-length
      barrel, a 20" pistol-length barrel, a muzzle device bored much larger than its thread suggests)
-   - "verified": true on parts with no sources
+   - "verified": true on parts with no sources, or with any source that is not the manufacturer's own site
 3. Count real vs sample parts per category.
 4. Run `npm run tracker` to refresh the counts in tracker/progress.csv and tracker/brands.csv.
    If it lists brands missing from tracker/brands.csv, add a row for each (or report a spelling

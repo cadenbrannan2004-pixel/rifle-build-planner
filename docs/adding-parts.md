@@ -21,7 +21,7 @@ The file name decides the category, so don't rename the files.
 4. Record `mpn` (manufacturer part number) and `upc` when available. They're how prices and images get matched later.
 5. Leave `sample` empty (or `false`). `sample` marks placeholder parts only.
 6. Save as CSV (see [Spreadsheet gotchas](#spreadsheet-gotchas)), then run `npm run validate` and fix anything it reports.
-7. Set `verified` to `true` only after a second check (a second person, or you with the part in hand).
+7. Set `verified` to `true` only after a second, independent check against the manufacturer sources: a fresh part-verifier pass (rule in ContextHub.md section 15) or you with the part in hand.
 
 **With agents:** follow the "Adding a brand" flow in [ContextHub.md](../ContextHub.md) section 15. part-verifier checks each draft against its source page before the row is added.
 
@@ -44,7 +44,7 @@ Header-only templates with the exact columns for each file are in [`docs/csv-tem
 | upc | | 12 to 14 digits, kept exactly as written (leading zeros included) |
 | weightOz | | Number, ounces |
 | sources | | One or more URLs separated by ` \| ` (space, pipe, space). Required for real parts. |
-| verified | | `true` once specs have been double-checked |
+| verified | | `true` once a second, independent check confirmed every filled cell (see ContextHub.md section 15) |
 | sample | | `true` for placeholder parts only |
 | factoryOnly | | `true` if the part is only sold inside a complete upper. Hidden from the part picker |
 | notes | | Free text |

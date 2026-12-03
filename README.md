@@ -7,7 +7,7 @@ A free, PCPartPicker-style compatibility checker for rifle builds.
 - Every compatibility result explains itself. A missing spec shows **Verify**, never a fake pass.
 - Builds are saved in your browser and shared as links (the build lives in the URL).
 
-> `src/data/parts/` mixes **placeholders** (`sample` column = `true`) with real, sourced parts that are not verified yet. Remove the placeholders before launch.
+> The parts in `src/data/parts/` are real and sourced, and each is marked `verified` once a separate check confirms it against the manufacturer's pages.
 
 ## Quick start
 

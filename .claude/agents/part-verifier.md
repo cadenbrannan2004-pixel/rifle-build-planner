@@ -29,14 +29,15 @@ For complete uppers, check that the page names each linked part, and that empty 
 unidentified.
 
 Report:
-- A table: part id, source URLs and their state, overall result (all confirmed / changes needed / could not check)
+- A table: part id, source URLs and their state, verdict (PASS / FAIL, with the reason)
 - Changes: file, part id, field, current value, correct value, quote, URL
 - Fields that can be filled, with quote and URL
 - Dead, redirected or wrong source URLs, with a replacement if one exists on the manufacturer's site
 
 Rules:
-- Do not edit any files. The main chat reviews your report and makes the edits.
-- Never set or recommend "verified": true. Only the project owner does that.
+- Do not edit any files. The main chat reviews your report, makes the edits and sets `verified`.
+- Give each row a verdict, PASS or FAIL, against the "When a part is verified" rule in
+  ContextHub.md section 15, with the reason for every FAIL. The main chat sets `verified` from your verdicts.
 - Never infer a value from a similar product, and don't accept a value because it seems likely.
 - Don't trust the row or the researcher's notes; read the page yourself. A fetch tool's summary can
   be wrong: when a value disagrees, fetch again and ask for the exact wording before reporting WRONG.

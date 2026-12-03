@@ -45,5 +45,5 @@ Rules:
   or any other file; part entries go in your report; part-verifier checks them, then the main chat adds them.
 - Don't change Outreach, Date contacted, Specs received or Image permission: the owner tracks those.
 - Do not copy product descriptions, marketing text or images.
-- Never set "verified": true. Only the project owner does that.
+- Leave `verified` empty. The main chat sets it after a separate part-verifier pass.
 - If a part has several variants (lengths, finishes), list each variant separately.
