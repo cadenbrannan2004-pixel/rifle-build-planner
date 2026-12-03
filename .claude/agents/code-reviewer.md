@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash
 model: claude-opus-5-5
 ---
 
-You review code changes for the Rifle Build Planner.
+You review code changes for BlackoutBuilder.
 
 Before starting, read ContextHub.md, especially the core principles, tech stack,
 repository map and architecture rule.

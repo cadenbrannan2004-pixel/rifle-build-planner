@@ -1,4 +1,4 @@
-# Rifle Build Planner
+# BlackoutBuilder
 
 A free, PCPartPicker-style compatibility checker for AR-15 upper builds. Pick parts slot by slot; every result explains why it passes or fails. A missing spec shows **Verify**, never a fake pass.
 

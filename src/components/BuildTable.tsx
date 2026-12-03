@@ -1,7 +1,7 @@
 import { slotStatus } from '../compat/engine';
 import type { CheckResult } from '../compat/types';
 import { CATEGORIES, CATEGORY_LABELS, type Build, type Category } from '../types/parts';
-import { StatusBadge } from './StatusBadge';
+import { StatusBadge, UnverifiedTag } from './StatusBadge';
 
 interface Props {
   build: Build;
@@ -37,7 +37,10 @@ export function BuildTable({ build, results, onChoose, onRemove }: Props) {
                 {part ? (
                   <>
                     <div className="part-name">{part.name}</div>
-                    <div className="part-brand">{part.brand}{part.mpn ? ` · ${part.mpn}` : ''}</div>
+                    <div className="part-brand">
+                      {part.brand}{part.mpn ? ` · ${part.mpn}` : ''}
+                      {!part.verified && <UnverifiedTag />}
+                    </div>
                   </>
                 ) : (
                   <button className="choose" onClick={() => onChoose(slot)}>

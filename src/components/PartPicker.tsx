@@ -3,7 +3,7 @@ import { previewPart } from '../compat/engine';
 import { STATUS_RANK } from '../compat/types';
 import { partsIn } from '../data';
 import { CATEGORY_LABELS, type Build, type Category, type Part } from '../types/parts';
-import { StatusBadge } from './StatusBadge';
+import { StatusBadge, UnverifiedTag } from './StatusBadge';
 
 interface Props {
   slot: Category;
@@ -52,7 +52,7 @@ export function PartPicker({ slot, build, onSelect, onClose }: Props) {
               <div className="part-brand">
                 {part.brand}
                 {part.weightOz ? ` · ${part.weightOz} oz` : ''}
-                {part.verified ? ' · verified' : ''}
+                {!part.verified && <UnverifiedTag />}
               </div>
               {results.filter((r) => r.status !== 'ok').map((r) => (
                 <div key={r.ruleId} className={`reason reason-${r.status}`}>{r.message}</div>

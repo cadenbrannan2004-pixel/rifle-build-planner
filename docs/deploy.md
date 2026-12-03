@@ -9,7 +9,7 @@ Result: your site at `https://<project-name>.pages.dev`, rebuilt automatically o
    git add .
    git commit -m "Initial scaffold"
    git branch -M main
-   git remote add origin https://github.com/<you>/rifle-build-planner.git
+   git remote add origin https://github.com/<you>/blackout-builder.git
    git push -u origin main
    ```
 3. In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Connect to Git**, then pick the repository.

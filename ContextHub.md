@@ -1,9 +1,9 @@
-# Project Context: Rifle Build Planner
+# Project Context: BlackoutBuilder
 
 > **For AI assistants and new contributors:** read this file first. It is the source of truth for what this project is, what's been decided, and what's next.
 > **Keep it current:** update "Current status" and add a line to the "Change log" at the end of every working session. If a decision changes, update it in place and log why.
 
-_Last updated: 2026-12-02_
+_Last updated: 2026-12-03_
 
 ---
 
@@ -120,10 +120,11 @@ Mac note: if npm can't find a native module like `@rolldown/binding-darwin-arm64
 - **Data conventions:** mpn = page SKU where a brand shows no MPN (a SKU shared by several lengths is still entered, but not store ids or config slugs such as Noveske "67" or Seekins "Item #"). `gasJournalIn`/`boreIn` may come from "fits / requires .750" wording; the row note says so. If a page contradicts itself on weight, `weightOz` stays empty (rounding, e.g. 11.9 vs 12, and a labeled bare weight vs an installed one are not contradictions). `maxBoreIn` comes from a stated bore caliber (Griffin ".22cal" / ".30cal"), or 0.224 for a device sold as 5.56 per its page text (owner decision); a model name or part number alone is not enough (owner, 2026-12-02). `outerDiameterIn` is the widest dimension, not body width; a block height that includes the gas tube boss is not entered (it isn't centered on the bore). `boltFamily` from a stated bolt face, or `standard` when the BCG page states 5.56/300 BLK (owner, 2026-12-02); not when the page warns against 300 BLK (LMT R-L7Q3 stays empty). Retailer-only values are not entered. If a page contradicts itself on a spec (caliber, gas system, bore), the cell stays empty; but when a title and the page's own spec list or table disagree on a length, the spec list wins (Griffin 14.5 title, 14.8 spec; Noveske table 16 vs description 16.1). Carrier cut is not read from "full auto rated" alone.
 - **Open data questions (owner):** Faxon flame-fluted .750 journal; EQ-15/EM-15 uppers: 15" read from the model name; Faxon's stripped upper stands in for the assembled one in complete uppers; Faxon A2 hider (pickable) vs mil-spec charging handle (factoryOnly) follow opposite rules; BCM complete uppers are option configurators, not entered; Griffin 6.5mm/9mm muzzle variants and bent gas tubes not entered; BCM KMR-series handguards are stated for .223/5.56 only, which no rule checks; Griffin PRIMO gas blocks list an implausible 0.2 oz (left empty); Proof barrels have no caliber per part number (owner: no email for now); SLR handguards: 1.35 ID on pages vs 1.30 in SLR's diagram (left empty); Radian Model 1 upper and handguard are sold only as a set (not entered); Seekins NOXs rail doesn't state AR-15 (not entered); Magpul drop-in handguards use mounting length (overall length would trip the gas block rule).
 - **Decided (owner, 2026-12-02):** rules stay as they are for Aero's optional BAR barrel nut (an Enhanced handguard on a threaded upper keeps showing an error).
-- **Next:** manufacturer emails (plan in docs/manufacturer-emails.md: Faxon first, then Aero, BCM, Griffin); show "unverified" clearly in the UI before launch; brands whose sites refused automated reading need email or manual entry: Daniel Defense, Geissele, Palmetto State Armory, SilencerCo, Strike Industries, Superlative Arms (Anderson's site refused connections; Ruger bought its assets in 2025), pick a name, deploy.
-- **Repo:** private GitHub repo, `main` branch. CI runs on every push.
-- **Not deployed yet.** Plan: Cloudflare Pages at `<name>.pages.dev`.
-- **Project name:** not chosen yet ("Rifle Build Planner" is a placeholder).
+- **Next:** manufacturer emails (plan in docs/manufacturer-emails.md: Faxon first, then Aero, BCM, Griffin); awaiting replies from Faxon, Daniel Defense, Geissele, Palmetto State Armory, SilencerCo and Strike Industries (emailed 2026-12-03, follow up 2026-12-17); Superlative Arms still not contacted (Anderson's site refused connections; Ruger bought its assets in 2025), deploy to blackoutbuilder.pages.dev.
+- **Repo:** public GitHub repo (MIT code license), `main` branch. CI runs on every push.
+- **UI:** parts and complete uppers that aren't `verified` show a red outlined "Unverified" tag (picker, build table, complete-upper list); the footer explains it. Design choices: grill the owner first (grilling skill); UI work uses the impeccable skill; the full frontend redesign waits for the phase that adds accessories and full rifles (owner, 2026-12-03).
+- **Not deployed yet.** Plan: Cloudflare Pages at `blackoutbuilder.pages.dev`.
+- **Project name:** BlackoutBuilder (owner, 2026-12-03). Planned address blackoutbuilder.pages.dev. GitHub repo renamed to blackout-builder (old URL redirects). Rejected: BallisticCoefficient (.com taken; means bullet drag, not fit). Trademark: AAC (JJE Brands) holds a live BLACKOUT mark for flash suppressors (USPTO 77770918); talk to a trademark attorney before buying a domain or adding affiliate links.
 
 ## 10. Roadmap
 
@@ -152,12 +153,11 @@ No scraping. No copied photos or descriptions. Ask manufacturers for spec sheets
 
 - Project plan (doc): https://claude.ai/artifact/HJhnpdFHSNgHcRHfbP3yzt
 - Parts data tracker: now `tracker/` in the repo. The old sheet (https://claude.ai/artifact/FAovWmdUm4Ks8ZzP4SifKx) and the .xlsx copy are retired; don't update them.
-- Repo (private): https://github.com/cadenbrannan2004-pixel/rifle-build-planner
+- Repo (public): https://github.com/cadenbrannan2004-pixel/blackout-builder
 - Live site: _add pages.dev URL once deployed_
 
 ## 14. Open questions
 
-- Project name and free address (`.pages.dev`; optionally request `.eu.org`)
 - Data license (CC BY 4.0 likely). Code is MIT (decided 2026-12-03).
 - Exact gas port measurement source per barrel (currently approximate by gas system)
 
@@ -189,6 +189,10 @@ Notes: subagents use extra usage, so save them for multi-page research and revie
 
 Add newest entries at the top: `YYYY-MM-DD: what changed, and why`.
 
+- 2026-12-03: Named the project BlackoutBuilder (site title, header, README, package name, agents, CI image tag). Repo renamed to blackout-builder. Updated the Impeccable plugin to 4.13.1. Trademark check: AAC's parent JJE Brands holds a live BLACKOUT mark (USPTO 77770918, class 13, flash suppressors); BLACKOUT DEFENSE marks are abandoned/cancelled; no BlackoutBuilder mark. Low risk while free; see a trademark attorney before a domain or affiliate links. Code review of the day's changes: fixed tag contrast in incompatible rows, added an Unverified explanation to the footer. Why: owner's choice over BallisticCoefficient.
+- 2026-12-03: Red "Unverified" tag in the UI for unverified parts and complete uppers. Recorded design workflow (grill first, impeccable for UI, redesign deferred). Repo is public. Why: owner wants users warned off unconfirmed specs before launch.
+- 2026-12-03: Owner emailed Daniel Defense, Faxon, Strike Industries, SilencerCo, Palmetto State Armory and Geissele (tracker updated). Follow up 2026-12-17 if no reply.
+- 2026-12-03: Drafted PSA outreach email (questions in docs/manufacturer-emails.md section 7; contact affiliates@palmettostatearmory.com in tracker). Affiliate signup deferred to Phase 4: its feed gives prices/links, not compatibility specs. Why: PSA is the largest brand still missing and its site blocks automated reading.
 - 2026-12-03: Added MIT LICENSE for the code (package.json license field, README section). Data license still open. Why: repo is going public.
 - 2026-12-03: README cut to a short public-facing overview (run, contribute, disclaimer); layout and how-tos live in this file and docs/. Why: repo is going public.
 - 2026-12-02: Owner delegated verification to agents: new "When a part is verified" rule (section 15; updated parts.ts, adding-parts.md, README, part-verifier, spec-researcher, data-auditor). Fresh part-verifier passes over the whole catalog set verified on 217 of 225 parts; complete uppers stay unverified. Added 29 parts (Aero 6 uppers, 4 BCGs, 1 charging handle; Faxon 4 uppers, 4 BCGs, 3 handguards; Odin 2 uppers, 3 BCGs; Ballistic Advantage 1 upper; Radian 1 BCG); every category now meets its target. Fixes from verifiers: stale stock/retailer note text, Proof extension emptied, Griffin .625 block bore emptied (page conflict), length rule (spec list beats title). Added docs/manufacturer-emails.md. Why: owner wants agents, not manual review, to verify, and the catalog filled before outreach.

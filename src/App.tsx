@@ -42,7 +42,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="header">
-        <h1>Rifle Build Planner</h1>
+        <h1>BlackoutBuilder</h1>
         <p className="tagline">Pick AR-15 upper parts. See what fits, and why.</p>
       </header>
 
@@ -67,7 +67,7 @@ export default function App() {
               >
                 <option value="">Choose…</option>
                 {PREBUILTS.map((b) => (
-                  <option key={b.id} value={b.id}>{b.brand} {b.name}</option>
+                  <option key={b.id} value={b.id}>{b.brand} {b.name}{b.verified ? '' : ' (unverified)'}</option>
                 ))}
               </select>
             </label>
@@ -85,7 +85,8 @@ export default function App() {
 
       <footer className="footer">
         Compatibility results are guidance, not a guarantee. Always confirm with the manufacturer, and follow federal,
-        state and local law. This site does not sell anything.
+        state and local law. This site does not sell anything. Parts marked Unverified have specs that haven't yet been
+        independently checked against the manufacturer's page.
       </footer>
     </div>
   );

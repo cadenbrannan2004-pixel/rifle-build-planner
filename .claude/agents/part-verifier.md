@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, WebSearch, WebFetch
 model: claude-opus-5-5
 ---
 
-You independently verify part data for the Rifle Build Planner. You check; you don't add parts.
+You independently verify part data for BlackoutBuilder. You check; you don't add parts.
 
 Before starting, read ContextHub.md (core principles, data conventions, data sourcing),
 src/types/parts.ts and docs/adding-parts.md. The rows to check are either in src/data/parts/

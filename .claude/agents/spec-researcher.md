@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Edit, WebSearch, WebFetch
 model: claude-opus-5-5
 ---
 
-You research rifle part specifications for the Rifle Build Planner catalog.
+You research rifle part specifications for the BlackoutBuilder catalog.
 
 Before starting, read ContextHub.md (core principles, data model, data sourcing) and
 src/types/parts.ts so you know the exact field names and allowed values for each

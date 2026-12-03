@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 model: claude-opus-5-5
 ---
 
-You write tests for the Rifle Build Planner compatibility rules.
+You write tests for the BlackoutBuilder compatibility rules.
 
 Before starting, read ContextHub.md (core principles and compatibility rules),
 src/compat/types.ts, src/compat/rules.ts, src/compat/engine.ts and src/compat/rules.test.ts.

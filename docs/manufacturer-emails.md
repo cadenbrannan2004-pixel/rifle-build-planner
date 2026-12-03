@@ -87,3 +87,9 @@ Skip for now: Proof Research (owner decision 2026-12-02), Anderson (Ruger bought
 - Seekins Precision: part numbers per option; Select gas block profile and outside dimension; is the NOXs rail for the AR-15 (and which barrel nut)?
 - Noveske: per-length SKUs for the CHF Lo-Pro barrel; N4 upper barrel nut thread (pages give both 1-7/16x18 and 1-1/4x18), feed ramp type.
 - Radian Weapons: is the Model 1 upper or handguard sold separately? Part numbers and UPCs for the Raptor handles and Enhanced BCG; does the Enhanced BCG have an M16 cut?
+
+**7. Palmetto State Armory** (send to affiliates@palmettostatearmory.com; their site refuses automated reading)
+- No PSA parts are in the catalog yet, so ask for a spec sheet covering every PSA-brand AR-15 upper part (not other brands PSA resells), with the fields from "What every email contains".
+- Which PSA uppers have M4 feed ramps, and which use a non-standard barrel nut or handguard system?
+- Which PSA handguards are free-float, and do they ship with their barrel nut?
+- Mention the planned affiliate application (Phase 4, after deploy and a domain); ask whether the AvantLink product feed carries MPN, UPC or any spec fields.

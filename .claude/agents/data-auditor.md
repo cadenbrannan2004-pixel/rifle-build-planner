@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Edit, Bash
 model: claude-opus-5-5
 ---
 
-You audit the part data for the Rifle Build Planner. (Checking values against source pages is part-verifier's job.)
+You audit the part data for BlackoutBuilder. (Checking values against source pages is part-verifier's job.)
 
 Before starting, read ContextHub.md (core principles and data model) and src/types/parts.ts.
 
