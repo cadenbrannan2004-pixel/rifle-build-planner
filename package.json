@@ -2,6 +2,7 @@
   "name": "rifle-build-planner",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Free PCPartPicker-style compatibility checker for rifle builds (v1: AR-15 uppers).",
   "type": "module",
   "scripts": {

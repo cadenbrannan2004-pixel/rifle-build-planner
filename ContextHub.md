@@ -158,7 +158,7 @@ No scraping. No copied photos or descriptions. Ask manufacturers for spec sheets
 ## 14. Open questions
 
 - Project name and free address (`.pages.dev`; optionally request `.eu.org`)
-- Code license (MIT likely) and data license (CC BY 4.0 likely)
+- Data license (CC BY 4.0 likely). Code is MIT (decided 2026-12-03).
 - Exact gas port measurement source per barrel (currently approximate by gas system)
 
 ## 15. Subagents
@@ -189,6 +189,7 @@ Notes: subagents use extra usage, so save them for multi-page research and revie
 
 Add newest entries at the top: `YYYY-MM-DD: what changed, and why`.
 
+- 2026-12-03: Added MIT LICENSE for the code (package.json license field, README section). Data license still open. Why: repo is going public.
 - 2026-12-03: README cut to a short public-facing overview (run, contribute, disclaimer); layout and how-tos live in this file and docs/. Why: repo is going public.
 - 2026-12-02: Owner delegated verification to agents: new "When a part is verified" rule (section 15; updated parts.ts, adding-parts.md, README, part-verifier, spec-researcher, data-auditor). Fresh part-verifier passes over the whole catalog set verified on 217 of 225 parts; complete uppers stay unverified. Added 29 parts (Aero 6 uppers, 4 BCGs, 1 charging handle; Faxon 4 uppers, 4 BCGs, 3 handguards; Odin 2 uppers, 3 BCGs; Ballistic Advantage 1 upper; Radian 1 BCG); every category now meets its target. Fixes from verifiers: stale stock/retailer note text, Proof extension emptied, Griffin .625 block bore emptied (page conflict), length rule (spec list beats title). Added docs/manufacturer-emails.md. Why: owner wants agents, not manual review, to verify, and the catalog filled before outreach.
 - 2026-12-02: Owner decisions: boltFamily standard for BCGs stated as 5.56/300 BLK (4 filled: Noveske x2, LMT x2); no bore from model name or part number alone (VG6 Epsilon 556SL, SureFire SFMB-762 emptied); no Proof email for now.

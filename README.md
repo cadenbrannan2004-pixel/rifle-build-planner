@@ -23,3 +23,7 @@ npm test
 ## Disclaimer
 
 Results are guidance, not a guarantee. Confirm fit with the manufacturer and follow federal, state and local law. This project does not sell parts.
+
+## License
+
+Code: [MIT](LICENSE).
