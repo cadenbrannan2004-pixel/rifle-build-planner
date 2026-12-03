@@ -39,3 +39,10 @@ A rule only runs once every slot it needs is filled.
 - Handguard top rail height vs. optic mount height
 - AR-10 vs AR-15 platform mismatch (once AR-10 parts exist)
 - Buffer tube type (mil-spec vs commercial) vs. stock (Phase 2, lower parts)
+
+## Adding a rule
+
+1. Add optional spec fields to `src/types/parts.ts`, plus matching columns in the category CSV and its template in `docs/csv-templates/`.
+2. Add the rule to `src/compat/rules.ts`. Return `unknown` when a needed spec is missing.
+3. Add ok / fail / unknown tests to `src/compat/rules.test.ts`.
+4. Document it in this file.
